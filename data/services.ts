@@ -19,7 +19,7 @@ export const services: ServiceOffering[] = [
     title: 'GTM Engineering Contractor | n8n, HubSpot & Clay Automation',
     description:
       'I build n8n and HubSpot integrations, Clay lead enrichment pipelines, and outbound workflows that scale your pipeline without adding headcount.',
-    h1: 'GTM Automation Contractor: Build Pipelines That Run While You Sell',
+    h1: 'GTM pipelines that run while you sell',
     problem:
       'Your sales team spends hours copying leads between tools, chasing stale CRM data, and running manual enrichment before anyone picks up the phone. Every hour on ops is an hour not closing.',
     agitate:
@@ -48,7 +48,7 @@ export const services: ServiceOffering[] = [
     title: 'Fractional Backend Lead | Node.js Payments & AWS Microservices',
     description:
       'I lead Node.js payment infrastructure and AWS microservices builds. Scale APIs, payment rails, and event-driven backends without a full-time hire.',
-    h1: 'Fractional Backend Lead: Ship Payment Rails and Microservices That Scale',
+    h1: 'A fractional lead for your backend',
     problem:
       'Your product outgrew the MVP backend. Payment flows are brittle, services are tangled, and every release feels like a gamble. You need senior backend leadership, not another feature factory.',
     agitate:
@@ -77,7 +77,7 @@ export const services: ServiceOffering[] = [
     title: 'LLM Evaluation Consultant | AI Agent Orchestration & Production QA',
     description:
       'I build eval frameworks, AI agent orchestration pipelines, and Production LLM QA gates before models ship to users.',
-    h1: 'LLM Evaluation Consultant: Gate AI Output Before It Reaches Production',
+    h1: 'Catch bad AI output before users do',
     problem:
       'Your team shipped an LLM feature on demo-quality prompts. Now hallucinations, drift, and edge-case failures show up in production, and you have no systematic way to catch them before release.',
     agitate:

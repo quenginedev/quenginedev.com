@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" fill="none" role="img" aria-hidden="true">
+  <rect width="640" height="480" fill="#E4E6DF"/>
+  <rect x="20" y="150" width="130" height="226" fill="#F2F3EE" stroke="#171A2C" stroke-width="3"/>
+  <rect x="150" y="200" width="110" height="176" fill="#171A2C"/>
+  <rect x="260" y="120" width="150" height="256" fill="#F2F3EE" stroke="#171A2C" stroke-width="3"/>
+  <rect x="410" y="180" width="110" height="196" fill="#D6DACB" stroke="#171A2C" stroke-width="3"/>
+  <rect x="520" y="226" width="110" height="150" fill="#F2F3EE" stroke="#171A2C" stroke-width="3"/>
+  <rect x="44" y="178" width="30" height="30" fill="#2638D6" stroke="#171A2C" stroke-width="2.5"/>
+  <rect x="96" y="178" width="30" height="30" fill="#F2F3EE" stroke="#171A2C" stroke-width="2.5"/>
+  <rect x="44" y="232" width="30" height="30" fill="#F2F3EE" stroke="#171A2C" stroke-width="2.5"/>
+  <rect x="172" y="226" width="26" height="26" fill="#2638D6"/>
+  <rect x="214" y="226" width="26" height="26" fill="#2638D6"/>
+  <rect x="286" y="150" width="40" height="34" fill="#F2F3EE" stroke="#171A2C" stroke-width="2.5"/>
+  <rect x="344" y="150" width="40" height="34" fill="#2638D6" stroke="#171A2C" stroke-width="2.5"/>
+  <rect x="286" y="206" width="40" height="34" fill="#2638D6" stroke="#171A2C" stroke-width="2.5"/>
+  <rect x="344" y="206" width="40" height="34" fill="#F2F3EE" stroke="#171A2C" stroke-width="2.5"/>
+  <rect x="434" y="210" width="62" height="50" fill="#2638D6" stroke="#171A2C" stroke-width="2.5"/>
+  <rect x="300" y="316" width="70" height="60" fill="#171A2C"/>
+  <rect y="376" width="640" height="26" fill="#CFD3C7" stroke="#171A2C" stroke-width="3"/>
+  <rect y="402" width="640" height="78" fill="#171A2C"/>
+  <line x1="20" y1="442" x2="620" y2="442" stroke="#F2F3EE" stroke-width="4" stroke-dasharray="40 30"/>
+  <rect x="580" y="250" width="8" height="126" fill="#171A2C"/>
+  <path d="M584 252 C560 240 548 246 536 262 M584 252 C606 236 620 242 632 258 M584 252 C576 228 580 214 590 204 M584 252 C598 230 612 226 624 228" stroke="#0F7A48" stroke-width="8" stroke-linecap="round"/>
+</svg>

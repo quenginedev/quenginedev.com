@@ -2,13 +2,13 @@
   <div class="blog-share">
     <h2 class="blog-section-heading">Share</h2>
     <div class="blog-share__actions">
-      <button type="button" class="blog-share__btn" @click="copyLink">
+      <button type="button" class="q-button q-button--ghost" @click="copyLink">
         <Icon :name="copied ? 'mdi:check' : 'mdi:link-variant'" size="16" />
         {{ copied ? 'Copied' : 'Copy link' }}
       </button>
       <a
         :href="twitterUrl"
-        class="blog-share__btn"
+        class="q-button q-button--ghost"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Share on X"
@@ -18,7 +18,7 @@
       </a>
       <a
         :href="linkedInUrl"
-        class="blog-share__btn"
+        class="q-button q-button--ghost"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Share on LinkedIn"

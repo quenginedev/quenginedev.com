@@ -1,22 +1,14 @@
 <template>
-  <div class="portfolio-root">
-    <div class="grid-overlay" aria-hidden="true" />
-
-    <ClientOnly>
-      <FluidCanvas v-if="showFluidCanvas" :scroll-progress="scrollProgress" />
-    </ClientOnly>
-
-    <HudNav :scroll-progress="scrollProgress" />
-
-    <main class="portfolio-main">
+  <div class="site-root">
+    <a class="q-skip" href="#main">Skip to content</a>
+    <SiteNav />
+    <main id="main">
       <slot />
     </main>
+    <SiteCloser />
   </div>
 </template>
 
 <script setup lang="ts">
-import '~/assets/css/portfolio.css'
-
-const { showFluidCanvas } = usePerfProfile()
-const { scrollProgress } = useSmoothScroll()
+import '~/assets/css/site.css'
 </script>

@@ -14,7 +14,7 @@ const theme = useTheme()
 watch(
   () => colorMode.value,
   (mode) => {
-    theme.global.name.value = mode === 'light' ? 'light' : 'dark'
+    theme.global.name.value = mode === 'dark' ? 'dark' : 'light'
   },
   { immediate: true },
 )

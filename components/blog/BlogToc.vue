@@ -1,5 +1,5 @@
 <template>
-  <nav v-if="links.length" class="blog-toc panel" aria-label="Table of contents">
+  <nav v-if="links.length" class="blog-toc" aria-label="Table of contents">
     <h2 class="blog-section-heading">On this page</h2>
     <ol class="blog-toc__list">
       <li v-for="link in links" :key="link.id" :class="`blog-toc__item blog-toc__item--depth-${link.depth}`">

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" fill="none" role="img" aria-hidden="true">
+  <rect width="640" height="480" fill="#E4E6DF"/>
+  <rect y="230" width="640" height="250" fill="#D6DACB"/>
+  <line x1="0" y1="230" x2="640" y2="230" stroke="#171A2C" stroke-width="3"/>
+  <rect x="80" y="268" width="480" height="150" fill="none" stroke="#171A2C" stroke-width="3" stroke-dasharray="14 10"/>
+  <rect x="96" y="250" width="8" height="60" fill="#171A2C"/>
+  <rect x="154" y="250" width="8" height="60" fill="#171A2C"/>
+  <rect x="212" y="250" width="8" height="60" fill="#171A2C"/>
+  <rect x="270" y="250" width="8" height="60" fill="#171A2C"/>
+  <rect x="328" y="250" width="8" height="60" fill="#171A2C"/>
+  <rect x="386" y="250" width="8" height="60" fill="#171A2C"/>
+  <rect x="444" y="250" width="8" height="60" fill="#171A2C"/>
+  <rect x="502" y="250" width="8" height="60" fill="#171A2C"/>
+  <line x1="90" y1="272" x2="560" y2="272" stroke="#171A2C" stroke-width="3"/>
+  <line x1="90" y1="292" x2="560" y2="292" stroke="#171A2C" stroke-width="3"/>
+  <path d="M120 370 l6 -14 l6 14" stroke="#0F7A48" stroke-width="3" stroke-linecap="round"/>
+  <path d="M166 370 l6 -14 l6 14" stroke="#0F7A48" stroke-width="3" stroke-linecap="round"/>
+  <path d="M212 370 l6 -14 l6 14" stroke="#0F7A48" stroke-width="3" stroke-linecap="round"/>
+  <path d="M258 370 l6 -14 l6 14" stroke="#0F7A48" stroke-width="3" stroke-linecap="round"/>
+  <path d="M304 370 l6 -14 l6 14" stroke="#0F7A48" stroke-width="3" stroke-linecap="round"/>
+  <path d="M350 370 l6 -14 l6 14" stroke="#0F7A48" stroke-width="3" stroke-linecap="round"/>
+  <path d="M396 370 l6 -14 l6 14" stroke="#0F7A48" stroke-width="3" stroke-linecap="round"/>
+  <path d="M442 370 l6 -14 l6 14" stroke="#0F7A48" stroke-width="3" stroke-linecap="round"/>
+  <path d="M488 370 l6 -14 l6 14" stroke="#0F7A48" stroke-width="3" stroke-linecap="round"/>
+  <rect x="300" y="318" width="6" height="58" fill="#171A2C"/>
+  <path d="M306 320 H352 L342 334 L352 348 H306 Z" fill="#2638D6" stroke="#171A2C" stroke-width="2.5"/>
+  <rect x="0" y="430" width="640" height="50" fill="#171A2C"/>
+  <line x1="40" y1="455" x2="600" y2="455" stroke="#F2F3EE" stroke-width="4" stroke-dasharray="36 28"/>
+</svg>

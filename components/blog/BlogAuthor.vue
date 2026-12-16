@@ -1,10 +1,11 @@
 <template>
-  <aside class="blog-author panel">
+  <aside class="blog-author">
     <img :src="hero.avatar" :alt="contact.name" class="blog-author__avatar" width="64" height="64" />
     <div>
-      <h2 class="blog-section-heading">Author</h2>
-      <p class="blog-author__name">{{ contact.name }}</p>
-      <p class="blog-author__bio">{{ contact.title }} · {{ contact.location }}</p>
+      <p class="blog-author__name">Written by {{ contact.name }}</p>
+      <p class="blog-author__bio">
+        Lead backend engineer building payment platforms and software factories. Based in Accra.
+      </p>
     </div>
   </aside>
 </template>

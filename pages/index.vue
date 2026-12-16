@@ -1,542 +1,328 @@
 <template>
   <div class="page-home">
-    <!-- Hero -->
-    <section id="hero" class="section hero">
-      <div class="hero__viewport">
-        <div class="hero__globe-cluster hero__globe-cluster--fullscreen">
-          <ClientOnly>
-            <Scene3D :scroll-progress="scrollProgress" fullscreen />
-            <TechOrbit :items="techOrbit" expanded />
-          </ClientOnly>
-        </div>
-      </div>
-
-      <div class="hero__content">
-        <SectionReveal :stagger="0.1" scroll-start="top 82%">
-          <!-- ponytail: hero ParticleReveal only; Laser secondary skipped (Scene3D already on page) -->
-          <ClientOnly>
-            <CanvasuiParticleReveal
-              v-if="showHeroParticleReveal"
-              class="hero__particle-reveal"
-              background="#0a0c0f"
-              :radius="420"
-              :softness="0.7"
-              :scatter="16"
-              :drift="0.4"
-              :aberration="16"
-              :bend="22"
-            >
-              <div class="hero__particle-body">
-                <div class="hero__foreground" data-reveal>
-                  <h1 class="hero__name">
-                    <span class="hero__name-line">ERNEST</span>
-                    <span class="hero__name-line hero__name-line--accent">/ HAYFORD</span>
-                  </h1>
-                  <div class="hero__capabilities">
-                    <span v-for="cap in capabilities.slice(0, 4)" :key="cap" class="hero__cap-tag">{{ cap }}</span>
-                  </div>
-                </div>
-
-                <div class="hero__meta" data-reveal>
-                  <p class="hero__title">{{ hero.headline }}</p>
-                  <p class="hero__sub">{{ hero.subheadline }}</p>
-                  <a :href="resumeLink" class="hero__resume-link" target="_blank" rel="noopener noreferrer">
-                    View full résumé for metrics &amp; history ↗
-                  </a>
-                </div>
-              </div>
-            </CanvasuiParticleReveal>
-            <div v-else class="hero__particle-body">
-              <div class="hero__foreground" data-reveal>
-                <h1 class="hero__name">
-                  <span class="hero__name-line">ERNEST</span>
-                  <span class="hero__name-line hero__name-line--accent">/ HAYFORD</span>
-                </h1>
-                <div class="hero__capabilities">
-                  <span v-for="cap in capabilities.slice(0, 4)" :key="cap" class="hero__cap-tag">{{ cap }}</span>
-                </div>
-              </div>
-
-              <div class="hero__meta" data-reveal>
-                <p class="hero__title">{{ hero.headline }}</p>
-                <p class="hero__sub">{{ hero.subheadline }}</p>
-                <a :href="resumeLink" class="hero__resume-link" target="_blank" rel="noopener noreferrer">
-                  View full résumé for metrics &amp; history ↗
-                </a>
-              </div>
-            </div>
-            <template #fallback>
-              <div class="hero__particle-body">
-                <div class="hero__foreground" data-reveal>
-                  <h1 class="hero__name">
-                    <span class="hero__name-line">ERNEST</span>
-                    <span class="hero__name-line hero__name-line--accent">/ HAYFORD</span>
-                  </h1>
-                  <div class="hero__capabilities">
-                    <span v-for="cap in capabilities.slice(0, 4)" :key="cap" class="hero__cap-tag">{{ cap }}</span>
-                  </div>
-                </div>
-
-                <div class="hero__meta" data-reveal>
-                  <p class="hero__title">{{ hero.headline }}</p>
-                  <p class="hero__sub">{{ hero.subheadline }}</p>
-                  <a :href="resumeLink" class="hero__resume-link" target="_blank" rel="noopener noreferrer">
-                    View full résumé for metrics &amp; history ↗
-                  </a>
-                </div>
-              </div>
-            </template>
-          </ClientOnly>
-
-          <div class="lanes-grid" data-reveal>
-            <article v-for="lane in engineeringLanes" :key="lane.layer" class="lane-card panel panel--glow">
-              <div class="lane-card__header">
-                <Icon :name="lane.icon" class="lane-card__icon" size="22" />
-                <h3 class="lane-card__layer">{{ lane.layer }}</h3>
-              </div>
-              <p class="lane-card__tagline">{{ lane.tagline }}</p>
-              <div class="lane-card__stack">
-                <span v-for="tech in lane.stack" :key="tech" class="lane-chip">{{ tech }}</span>
-              </div>
-            </article>
-          </div>
-        </SectionReveal>
-      </div>
-    </section>
-
-    <!-- Capabilities belt -->
-    <div class="capabilities-belt" aria-hidden="true">
-      <div class="capabilities-belt__track">
-        <span v-for="(cap, i) in capabilitiesBelt" :key="`cap-a-${i}`" class="capabilities-belt__item">{{ cap }}</span>
-        <span v-for="(cap, i) in capabilitiesBelt" :key="`cap-b-${i}`" class="capabilities-belt__item">{{ cap }}</span>
-      </div>
-    </div>
-
-    <!-- Signal -->
-    <section id="signal" class="section">
-      <SectionReveal>
-        <div class="section-header">
-          <span class="section-index">01</span>
-          <h2 class="section-title" data-reveal>Overview</h2>
-        </div>
-        <div class="signal-layout">
-          <div class="signal-kicker" data-reveal>
-            <span v-for="tag in overview.kicker" :key="tag">{{ tag }}</span>
-          </div>
-          <p class="signal-body" data-reveal v-html="signalHtml" />
-        </div>
-      </SectionReveal>
-    </section>
-
-    <!-- Latest writing -->
-    <section v-if="latestPost" id="writing" class="section section--writing">
-      <SectionReveal>
-        <article class="writing-teaser panel panel--glow" data-reveal>
-          <div class="writing-teaser__meta">
-            <time v-if="latestPost.date" :datetime="latestPost.date" class="writing-teaser__date">
-              {{ formatBlogDate(latestPost.date) }}
-            </time>
-            <span v-if="latestReadingTime" class="writing-teaser__reading">{{ latestReadingTime }}</span>
-          </div>
-          <h2 class="writing-teaser__title">
-            <NuxtLink :to="latestPost._path">{{ latestPost.title }}</NuxtLink>
-          </h2>
-          <p v-if="latestPost.description" class="writing-teaser__desc">{{ latestPost.description }}</p>
-          <NuxtLink :to="latestPost._path" class="writing-teaser__cta">
-            Read article →
-          </NuxtLink>
-        </article>
-      </SectionReveal>
-    </section>
-
-    <!-- Constellation -->
-    <section id="constellation" class="section section--constellation">
-      <SectionReveal :stagger="0.08">
-        <div class="section-header">
-          <h2 class="section-title" data-reveal>Architecture</h2>
-        </div>
-        <p class="constellation-lead" data-reveal>
-          {{ architectureLead }}
-        </p>
-        <ArchitecturePillars :pillars="architecturePillars" />
-      </SectionReveal>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience" class="section">
-      <SectionReveal :stagger="0.06">
-        <div class="section-header">
-          <span class="section-index">03</span>
-          <h2 class="section-title" data-reveal>Experience</h2>
-        </div>
-        <div class="timeline">
-          <article v-for="job in experience" :key="`${job.company}-${job.startDate}`"
-            class="timeline-item panel panel--glow" data-reveal>
-            <img v-if="job.logo" :src="job.logo" :alt="`${job.company} logo`" class="timeline-item__logo" width="48"
-              height="48">
-            <div v-else class="timeline-item__logo timeline-item__logo--placeholder" aria-hidden="true">
-              {{ job.company.slice(0, 2).toUpperCase() }}
-            </div>
-            <div>
-              <header class="timeline-item__header">
-                <h3 class="timeline-item__role">
-                  {{ job.role }}
-                  <span class="timeline-item__company">@ {{ job.company }}</span>
-                </h3>
-                <time class="timeline-item__period">{{ job.period }}</time>
-              </header>
-              <ul class="timeline-item__highlights">
-                <li v-for="(highlight, i) in job.highlights" :key="i">
-                  {{ highlight }}
-                </li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </SectionReveal>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="section">
-      <SectionReveal :stagger="0.08">
-        <div class="section-header">
-          <h2 class="section-title" data-reveal>Projects</h2>
-        </div>
-        <div class="projects-grid">
-          <article v-for="project in projects" :key="project.name" class="project-card panel panel--glow" data-reveal>
-            <header class="project-card__header">
-              <h3 class="project-card__name">{{ project.name }}</h3>
-              <img v-if="project.logo" :src="project.logo" :alt="`${project.name} logo`" class="project-card__logo"
-                width="32" height="32">
-            </header>
-            <p class="project-card__desc">{{ project.description }}</p>
-            <div class="project-card__tags">
-              <span v-for="tech in project.stack" :key="tech" class="tag">
-                {{ tech }}
-              </span>
-            </div>
-            <a v-if="project.url" :href="project.url" class="project-card__link" target="_blank"
-              rel="noopener noreferrer">
-              Visit ↗
+    <section class="q-wrap q-hero" aria-labelledby="hero-name">
+      <div class="q-hero__top">
+        <h1 id="hero-name" class="q-hero__name">
+          <span>Ernest</span>
+          <span>Hayford</span>
+        </h1>
+        <div class="q-hero__intro">
+          <p class="q-hero__pitch">
+            I build payment platforms that stay up under load, and the agent pipelines that ship changes to
+            them with proof attached.
+          </p>
+          <p class="q-hero__role">
+            Lead backend engineer with eight years in Node.js, TypeScript, and AWS. Currently the lead backend
+            architect and engineer at HustleSasa.
+          </p>
+          <div class="q-hero__actions">
+            <NuxtLink to="/hire" class="q-button">Work with me</NuxtLink>
+            <a :href="resumeLink" class="q-button q-button--ghost" target="_blank" rel="noopener noreferrer">
+              Read the résumé
             </a>
-            <a v-else-if="project.repo" :href="project.repo" class="project-card__link" target="_blank"
-              rel="noopener noreferrer">
-              Repository ↗
-            </a>
-          </article>
+          </div>
         </div>
-      </SectionReveal>
+      </div>
+
+      <FactoryLine />
     </section>
 
-    <!-- Stack -->
-    <section id="stack" class="section">
-      <SectionReveal>
-        <div class="section-header">
-          <h2 class="section-title" data-reveal>Stack</h2>
-        </div>
+    <section id="work" class="q-wrap q-block" aria-labelledby="case-title">
+      <div class="q-block__head">
+        <h2 id="case-title" class="q-h2">Payments at HustleSasa</h2>
+        <p class="q-lead">Lead backend engineer, July 2023 to now. Remote from Accra, for a team in Nairobi.</p>
+      </div>
 
-        <div class="skills-grid">
-          <div v-for="category in skills" :key="category.category" class="skill-category panel" data-reveal>
-            <h3 class="skill-category__title">{{ category.category }}</h3>
-            <ul class="skill-category__list">
-              <li v-for="item in category.items" :key="item">
-                <span class="skill-chip">{{ item }}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </SectionReveal>
-    </section>
-
-    <!-- Polyglot -->
-    <section id="polyglot" class="section">
-      <SectionReveal :stagger="0.08">
-        <div class="section-header">
-          <span class="section-index">06</span>
-          <h2 class="section-title" data-reveal>Polyglot</h2>
-        </div>
-        <p class="section-lead" data-reveal>
-          TypeScript is home base. Other languages fit when the problem
-          demands a different shape: memory safety, numeric performance, or AI-native tooling.
-        </p>
-        <div class="polyglot-grid">
-          <article v-for="lang in polyglotLanguages" :key="lang.name" class="polyglot-card panel panel--glow"
-            data-reveal>
-            <header class="polyglot-card__header">
-              <Icon :name="lang.icon" class="polyglot-card__icon" size="28" />
-              <div>
-                <h3 class="polyglot-card__name">{{ lang.name }}</h3>
-                <span class="polyglot-card__badge" :class="`polyglot-card__badge--${lang.proficiency}`">{{
-                  proficiencyLabel(lang.proficiency) }}</span>
-              </div>
-            </header>
-            <p class="polyglot-card__focus">{{ lang.focus }}</p>
-          </article>
-        </div>
-      </SectionReveal>
-    </section>
-
-    <!-- Software Factory Engineering -->
-    <section id="software-factory" class="section section--ai">
-      <SectionReveal :stagger="0.07">
-        <div class="section-header">
-          <h2 class="section-title" data-reveal>Software Factory</h2>
-        </div>
-        <div class="ai-depth-layout">
-          <div class="ai-depth-kicker" data-reveal>
-            <span>Harness</span>
-            <span>Validation</span>
-            <span>Delivery</span>
-          </div>
-          <div data-reveal>
-            <h3 class="ai-depth-headline">{{ softwareFactoryEngineering.headline }}</h3>
-            <p class="ai-depth-summary">{{ softwareFactoryEngineering.summary }}</p>
-          </div>
-        </div>
-        <div class="ai-interests-grid">
-          <article v-for="interest in softwareFactoryEngineering.interests" :key="interest.title"
-            class="ai-interest panel panel--glow" data-reveal>
-            <Icon :name="interest.icon" class="ai-interest__icon" size="26" />
-            <h4 class="ai-interest__title">{{ interest.title }}</h4>
-            <p class="ai-interest__desc">{{ interest.description }}</p>
-          </article>
-        </div>
-      </SectionReveal>
-    </section>
-
-    <!-- AI Depth -->
-    <section id="ai-depth" class="section section--ai">
-      <SectionReveal :stagger="0.07">
-        <div class="section-header">
-          <h2 class="section-title" data-reveal>AI Engineering</h2>
-        </div>
-        <div class="ai-depth-layout">
-          <div class="ai-depth-kicker" data-reveal>
-            <span>Models</span>
-            <span>Mechanics</span>
-            <span>Mastery</span>
-          </div>
-          <div data-reveal>
-            <h3 class="ai-depth-headline">{{ aiEngineering.headline }}</h3>
-            <p class="ai-depth-summary">{{ aiEngineering.summary }}</p>
-          </div>
-        </div>
-        <div class="ai-interests-grid">
-          <article v-for="interest in aiEngineering.interests" :key="interest.title"
-            class="ai-interest panel panel--glow" data-reveal>
-            <Icon :name="interest.icon" class="ai-interest__icon" size="26" />
-            <h4 class="ai-interest__title">{{ interest.title }}</h4>
-            <p class="ai-interest__desc">{{ interest.description }}</p>
-          </article>
-        </div>
-      </SectionReveal>
-    </section>
-
-    <!-- Life -->
-    <section id="life" class="section section--life">
-      <SectionReveal :stagger="0.06">
-        <div class="section-header">
-          <h2 class="section-title" data-reveal>Life</h2>
-        </div>
-        <p class="section-lead" data-reveal>
-          Engineering is the craft, but balance keeps the edge sharp. Competitive games,
-          pitch time, and the occasional jog keep me grounded outside the terminal.
-        </p>
-
-        <div class="hobbies-group" data-reveal>
-          <h3 class="hobbies-group__title">
-            <Icon name="mdi:gamepad-variant" size="18" />
-            Gaming
-          </h3>
-          <div class="hobbies-grid">
-            <article v-for="hobby in gamingHobbies" :key="hobby.name" class="hobby-card panel">
-              <Icon :name="hobby.icon" class="hobby-card__icon" size="22" />
-              <h4 class="hobby-card__name">{{ hobby.name }}</h4>
-              <p class="hobby-card__detail">{{ hobby.detail }}</p>
-            </article>
-          </div>
-        </div>
-
-        <div class="hobbies-group" data-reveal>
-          <h3 class="hobbies-group__title">
-            <Icon name="mdi:heart-pulse" size="18" />
-            Fitness &amp; Outdoors
-          </h3>
-          <div class="hobbies-grid">
-            <article v-for="hobby in fitnessHobbies" :key="hobby.name" class="hobby-card panel">
-              <Icon :name="hobby.icon" class="hobby-card__icon" size="22" />
-              <h4 class="hobby-card__name">{{ hobby.name }}</h4>
-              <p class="hobby-card__detail">{{ hobby.detail }}</p>
-            </article>
-          </div>
-        </div>
-      </SectionReveal>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="section contact-section">
-      <SectionReveal :stagger="0.1">
-        <h2 class="contact-headline" data-reveal>
-          <span>{{ contactSection.headline[0] }}</span>
-          {{ contactSection.headline[1] }}
-          <span>{{ contactSection.headline[2] }}</span>
-        </h2>
-        <p class="text-muted max-w-xl mx-auto mb-8" data-reveal>
-          {{ contactSection.subline }}
-        </p>
-        <div class="contact-socials" data-reveal>
-          <a v-for="link in socialLinks" :key="link.platform" :href="link.url" class="contact-social-link"
-            target="_blank" rel="noopener noreferrer">
-            {{ link.platform }}
+      <div class="q-case">
+        <div>
+          <p class="q-case__claim">
+            I architected the services that move HustleSasa's payments.
+          </p>
+          <a :href="hustlesasa.url" class="q-case__org" target="_blank" rel="noopener noreferrer">
+            <img :src="hustlesasa.logo" alt="" width="40" height="40">
+            <span>hustlesasa.com, a fintech platform serving African markets</span>
           </a>
         </div>
-        <p class="contact-footer" data-reveal>
-          © {{ currentYear }} Ernest Hayford · Accra, Ghana
+
+        <div class="q-case__body">
+          <p>
+            I own the core backend: payments, campaigns, and messaging. Most of the job is the unglamorous
+            work that keeps money moving: idempotent payment flows, event-driven delivery on Step Functions
+            and SQS, token-bucket rate limiting, and observability on ELK and Grafana.
+          </p>
+          <ul class="q-facts">
+            <li v-for="fact in caseFacts" :key="fact.value">
+              <strong>{{ fact.value }}</strong>
+              <span>{{ fact.label }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="q-wrap q-block" aria-labelledby="services-title">
+      <div class="q-block__head">
+        <h2 id="services-title" class="q-h2">Where I can help</h2>
+        <p class="q-lead">Three ways teams bring me in. Each one links to what the engagement covers.</p>
+      </div>
+
+      <ul class="q-rows">
+        <li v-for="row in serviceRows" :key="row.path" class="q-row">
+          <h3 class="q-row__title">
+            <NuxtLink :to="row.path">{{ row.title }}</NuxtLink>
+          </h3>
+          <p class="q-row__desc">{{ row.description }}</p>
+          <p class="q-row__meta">{{ row.stack }}</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="q-wrap q-block" aria-labelledby="experience-title">
+      <div class="q-block__head">
+        <h2 id="experience-title" class="q-h2">Where I've worked</h2>
+        <p class="q-lead">Eight years across fintech, AI operations, automotive lending, and agritech.</p>
+      </div>
+
+      <ol class="q-ledger">
+        <li v-for="job in experience" :key="`${job.company}-${job.startDate}`" class="q-ledger__row">
+          <p class="q-ledger__period">{{ formatPeriod(job.period) }}</p>
+          <div class="q-ledger__who">
+            <img
+              v-if="job.logo"
+              :src="job.logo"
+              alt=""
+              class="q-ledger__logo"
+              width="36"
+              height="36"
+              loading="lazy"
+            >
+            <div>
+              <h3 class="q-ledger__role">{{ job.role }}</h3>
+              <p class="q-ledger__company">{{ job.company }}</p>
+            </div>
+          </div>
+          <ul class="q-ledger__points">
+            <li v-for="point in job.highlights.slice(0, 3)" :key="point">{{ point }}</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="q-wrap q-block" aria-labelledby="projects-title">
+      <div class="q-block__head">
+        <h2 id="projects-title" class="q-h2">Things I've built</h2>
+        <p class="q-lead">Products, libraries, and internal tools. Some for clients, some for myself.</p>
+      </div>
+
+      <ul class="q-projects">
+        <li
+          v-for="project in projects"
+          :key="project.name"
+          class="q-project"
+          :class="{ 'q-project--featured': project.caseStudy }"
+        >
+          <h3 class="q-project__name">{{ project.name }}</h3>
+          <p class="q-project__desc">{{ project.description }}</p>
+          <p class="q-project__stack">{{ project.stack.join(', ') }}</p>
+          <p v-if="project.caseStudy" class="q-project__stack">
+            <NuxtLink :to="project.caseStudy" class="q-link">Read the case study</NuxtLink>
+          </p>
+          <p v-else-if="project.url || project.repo" class="q-project__stack">
+            <a
+              :href="project.url ?? project.repo"
+              class="q-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ project.url ? `Visit ${hostOf(project.url)}` : 'View the code on GitHub' }}</a>
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section v-if="latestPosts?.length" class="q-wrap q-block" aria-labelledby="writing-title">
+      <div class="q-block__head">
+        <h2 id="writing-title" class="q-h2">Writing</h2>
+        <p class="q-lead">
+          Notes on agent harnesses, validation contracts, and keeping architecture honest.
+          <NuxtLink to="/blog" class="q-link">Read all posts</NuxtLink>
         </p>
-      </SectionReveal>
+      </div>
+
+      <ul class="q-posts">
+        <li v-for="post in latestPosts.slice(0, 3)" :key="post._path" class="q-post">
+          <img
+            :src="post.cover || '/blog/cover-placeholder.svg'"
+            alt=""
+            class="q-post__cover"
+            width="560"
+            height="350"
+            loading="lazy"
+          >
+          <time v-if="post.date" :datetime="post.date" class="q-post__date">
+            {{ formatDate(post.date) }}, {{ readingMinutes(post) }}
+          </time>
+          <h3 class="q-post__title">
+            <NuxtLink :to="post._path">{{ post.title }}</NuxtLink>
+          </h3>
+          <p v-if="post.description" class="q-post__desc">{{ post.description }}</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="q-wrap q-block" aria-labelledby="tools-title">
+      <div class="q-block__head">
+        <h2 id="tools-title" class="q-h2">Tools I reach for</h2>
+        <p class="q-lead">
+          TypeScript is home base. Other languages come in when the problem needs a different shape.
+        </p>
+      </div>
+
+      <div class="q-toolbox">
+        <dl class="q-langs">
+          <div v-for="lang in polyglotLanguages" :key="lang.name">
+            <dt>
+              {{ lang.name }}
+              <small>{{ proficiencyLabel(lang.proficiency) }}</small>
+            </dt>
+            <dd>{{ lang.focus }}</dd>
+          </div>
+        </dl>
+
+        <div>
+          <dl class="q-stack-groups">
+            <div v-for="group in stackGroups" :key="group.name">
+              <dt>{{ group.name }}</dt>
+              <dd>{{ group.items.join(', ') }}</dd>
+            </div>
+          </dl>
+
+          <div class="q-offclock">
+            <h3 class="q-h3">Off the clock</h3>
+            <p>
+              Pickup football on grass, laps in the pool, basketball runs, and the occasional morning jog.
+              On the couch it's Apex Legends, Rainbow Six Siege, and FIFA with friends.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
   </div>
 </template>
 
-<script
-  setup
-  lang="ts"
->
-  import {
-    contact,
-    hero,
-    overview,
-    architectureLead,
-    contactSection,
-    experience,
-    projects,
-    skills,
-    socialLinks,
-    capabilities,
-    techOrbit,
-    architecturePillars,
-    engineeringLanes,
-    resumeLink,
-    polyglotLanguages,
-    aiEngineering,
-    softwareFactoryEngineering,
-    hobbies,
-  } from '~/data/portfolio'
+<script setup lang="ts">
+import type { BlogPost } from '~/composables/useBlogPosts'
+import {
+  contact,
+  engineeringLanes,
+  experience,
+  polyglotLanguages,
+  projects,
+  resumeLink,
+  socialLinks,
+} from '~/data/portfolio'
+import { getServiceBySlug } from '~/data/services'
 
-  const scrollProgress = useScrollProgress()
-  const { isMobilePerf } = usePerfProfile()
-  // Gate second WebGL vs Scene3D; ParticleReveal also self-crisps on reduced-motion.
-  const showHeroParticleReveal = computed(() => !isMobilePerf.value)
+const { data: latestPosts } = await useAsyncData('home-latest-posts', () => fetchPublishedBlogPosts())
 
-  const { data: latestPosts } = await useAsyncData('home-latest-post', () => fetchPublishedBlogPosts())
-  const latestPost = computed(() => latestPosts.value?.[0] ?? null)
-  const latestReadingTime = computed(() => {
-    if (!latestPost.value) return null
-    return readingTimeLabel(estimateReadingTime(textFromPage(latestPost.value)))
-  })
+const hustlesasa = experience.find((job) => job.company === 'HustleSasa') ?? {
+  url: 'https://hustlesasa.com',
+  logo: '/logos/hustlesasa.png',
+}
 
-  function formatBlogDate(value: string) {
-    return new Date(value).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    })
+const caseFacts = [
+  { value: '99%+', label: 'uptime under high-traffic load' },
+  { value: '65%', label: 'lower API latency after a Redis caching and query pass' },
+  { value: '300%', label: 'more frequent deploys after the move to Module Federation micro-frontends' },
+  { value: '4', label: 'engineers mentored on service ownership, reviews, and delivery' },
+]
+
+const serviceCopy: Record<string, { title: string; description: string }> = {
+  'backend-architecture': {
+    title: 'Backend architecture',
+    description:
+      'Fractional backend lead for Node.js payment platforms and AWS microservices: architecture decisions, critical-path services, and the reliability work that keeps them up.',
+  },
+  'ai-engineering-evals': {
+    title: 'AI engineering and evals',
+    description:
+      'Eval suites, agent orchestration, and release gates, so your LLM features meet the same bar as the rest of your backend before they reach users.',
+  },
+  'gtm-engineering': {
+    title: 'GTM engineering',
+    description:
+      'Clay enrichment, n8n orchestration, and HubSpot automation that routes leads and triggers follow-up without someone babysitting it every morning.',
+  },
+}
+
+const serviceRows = Object.entries(serviceCopy).flatMap(([slug, copy]) => {
+  const service = getServiceBySlug(slug)
+  return service ? [{ ...copy, path: service.path, stack: service.stack.join(', ') }] : []
+})
+
+const stackGroups = [
+  ...engineeringLanes.map((lane) => ({ name: lane.layer, items: lane.stack })),
+  {
+    name: 'Agents and AI',
+    items: ['LLM APIs', 'Agent harnesses', 'Validation contracts', 'Eval gates', 'n8n', 'Python'],
+  },
+]
+
+function proficiencyLabel(level: string): string {
+  const labels: Record<string, string> = {
+    production: 'In production',
+    active: 'Used when needed',
+    experimenting: 'Experimenting',
+    exploring: 'Exploring',
   }
+  return labels[level] ?? level
+}
 
-  const currentYear = new Date().getFullYear()
+function formatPeriod(period: string) {
+  return period.replace(' – ', ' to ')
+}
 
-  const capabilitiesBelt = computed(() => [...capabilities, ...capabilities])
+function hostOf(url: string) {
+  return url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+}
 
-  const gamingHobbies = computed(() =>
-    hobbies.filter((h) => h.category === 'gaming'),
-  )
+function formatDate(value: string) {
+  return new Date(value).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+}
 
-  const fitnessHobbies = computed(() =>
-    hobbies.filter((h) => h.category === 'fitness'),
-  )
+function readingMinutes(post: BlogPost) {
+  return readingTimeLabel(estimateReadingTime(textFromPage(post)))
+}
 
-  function proficiencyLabel(level: string): string {
-    const labels: Record<string, string> = {
-      production: 'Production',
-      active: 'Active, when needed',
-      experimenting: 'Experimenting',
-      exploring: 'Exploring',
-    }
-    return labels[level] ?? level
-  }
+const pageTitle = 'Ernest Hayford | Freelance Lead Backend Architect & GTM Engineer (Node.js, AWS, AI)'
+const pageDescription =
+  'Freelance Lead Backend Architect and GTM Engineer available for contract consulting. Node.js payment infrastructure, AWS microservices, AI agent orchestration, and production LLM evals. Accra-based, remote worldwide.'
 
-  const signalHtml = computed(() => {
-    const text = hero.summary
-    return text
-      .replace(
-        'HustleSasa platform ($50K→$900K+/mo payments)',
-        '<strong>HustleSasa platform ($50K→$900K+/mo payments)</strong>',
-      )
-      .replace(
-        '5–10× leverage',
-        '<strong>5–10× leverage</strong>',
-      )
-  })
-
-  const pageTitle =
-    'Ernest Hayford | Freelance Lead Backend Architect & GTM Engineer (Node.js, AWS, AI)'
-  const pageDescription =
-    'Freelance Lead Backend Architect and GTM Engineer available for contract consulting. Node.js payment infrastructure, AWS microservices, AI agent orchestration, and production LLM evals. Accra-based, remote worldwide.'
-
-  useHead({
-    title: pageTitle,
-    meta: [
-      {
-        name: 'description',
-        content: pageDescription,
-      },
-      {
-        property: 'og:title',
-        content: pageTitle,
-      },
-      {
-        property: 'og:description',
-        content: pageDescription,
-      },
-      {
-        property: 'og:type',
-        content: 'website',
-      },
-      {
-        property: 'og:url',
-        content: contact.site,
-      },
-      {
-        name: 'twitter:card',
-        content: 'summary_large_image',
-      },
-      {
-        name: 'twitter:title',
-        content: pageTitle,
-      },
-      {
-        name: 'twitter:description',
-        content: pageDescription,
-      },
-    ],
-    link: [
-      {
-        rel: 'canonical',
-        href: contact.site,
-      },
-    ],
-    script: [
-      {
-        type: 'application/ld+json',
-        innerHTML: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'Person',
-          'name': contact.name,
-          'jobTitle': contact.title,
-          'sameAs': socialLinks.map((link) => link.url),
-        })
-      }
-    ],
-  })
-
+useHead({
+  title: pageTitle,
+  meta: [
+    { name: 'description', content: pageDescription },
+    { property: 'og:title', content: pageTitle },
+    { property: 'og:description', content: pageDescription },
+    { property: 'og:type', content: 'website' },
+    { property: 'og:url', content: contact.site },
+    { property: 'og:image', content: `${contact.site}/og.png` },
+    { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:title', content: pageTitle },
+    { name: 'twitter:description', content: pageDescription },
+    { name: 'twitter:image', content: `${contact.site}/og.png` },
+  ],
+  link: [{ rel: 'canonical', href: contact.site }],
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: contact.name,
+        jobTitle: contact.title,
+        sameAs: socialLinks.map((link) => link.url),
+      }),
+    },
+  ],
+})
 </script>

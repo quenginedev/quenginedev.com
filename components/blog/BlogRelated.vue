@@ -2,7 +2,7 @@
   <section v-if="related.length" class="blog-related">
     <h2 class="blog-section-heading">Related posts</h2>
     <div class="blog-related__grid">
-      <article v-for="post in related" :key="post._path" class="blog-related__card panel">
+      <article v-for="post in related" :key="post._path" class="blog-related__card">
         <time v-if="post.date" class="blog-related__date" :datetime="post.date">
           {{ formatDate(post.date) }}
         </time>

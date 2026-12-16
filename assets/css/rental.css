@@ -1,0 +1,1027 @@
+/*
+  Rental demo, styled with The Line tokens from site.css.
+  The layout root carries both .site-root (tokens, base type) and .rental-root.
+*/
+.rental-root {
+  --bar-h: 3.5rem;
+}
+
+/* ─── Top bar ─── */
+.rental-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--bar-h);
+  padding: 0.5rem clamp(0.75rem, 2vw, 1.25rem);
+  border-bottom: 1px solid var(--rule-strong);
+  background: var(--floor);
+}
+
+.rental-bar__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rental-bar__note {
+  flex: 1;
+  margin: 0;
+  color: var(--steel);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.rental-bar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rental-bar__btn:hover {
+  border-color: var(--ink);
+}
+
+.rental-bar__icon {
+  width: 2.25rem;
+  padding: 0;
+}
+
+.rental-main {
+  min-height: calc(100dvh - var(--bar-h));
+}
+
+/* ─── Browse: filters | results | map ─── */
+.rental-browse {
+  display: grid;
+  grid-template-columns: minmax(15rem, 17rem) minmax(20rem, 1fr) minmax(18rem, 1.15fr);
+  height: calc(100dvh - var(--bar-h));
+}
+
+.rental-rail,
+.rental-results,
+.rental-map-pane {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.rental-rail {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--rule-strong);
+}
+
+.rental-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.25rem;
+}
+
+.rental-filters__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.rental-filters__clear {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cobalt);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rental-filters__clear:hover {
+  text-decoration: underline;
+}
+
+/* Phone only: shows and hides the filter form. */
+.rental-filters-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 1.25rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--plate);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rental-filters-toggle:hover {
+  border-color: var(--ink);
+}
+
+.rental-filters-toggle__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--cobalt);
+  color: var(--on-cobalt);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rental-filters-toggle__chev {
+  margin-left: auto;
+}
+
+.rental-filters fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.rental-filters legend,
+.rental-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rental-type-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.375rem;
+}
+
+.rental-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.rental-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--plate);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+
+.rental-choice:hover {
+  border-color: var(--ink);
+}
+
+.rental-choice input {
+  margin: 0;
+  accent-color: var(--cobalt);
+}
+
+.rental-choice:has(input[type='radio']) input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rental-choice:has(input[type='radio']) {
+  justify-content: center;
+}
+
+.rental-stack .rental-choice:has(input[type='radio']) {
+  flex: 1;
+}
+
+.rental-choice:has(input:checked) {
+  border-color: var(--cobalt);
+  background: var(--cobalt);
+  color: var(--on-cobalt);
+}
+
+.rental-choice:has(input[type='checkbox']) {
+  width: 100%;
+}
+
+.rental-choice:has(input[type='checkbox']:checked) {
+  background: var(--plate);
+  color: var(--ink);
+}
+
+.rental-choice:has(input:focus-visible) {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.rental-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.375rem;
+}
+
+.rental-input {
+  width: 100%;
+  min-height: 2.375rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--plate);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rental-input:hover {
+  border-color: var(--ink);
+}
+
+.rental-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--plate);
+}
+
+.rental-stepper button {
+  width: 2.375rem;
+  height: 2.375rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+.rental-stepper button:hover {
+  color: var(--cobalt);
+}
+
+.rental-stepper output {
+  min-width: 2.75rem;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border-inline: 1px solid var(--rule);
+  line-height: 2.375rem;
+}
+
+/* ─── Results ─── */
+.rental-results {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--rule-strong);
+}
+
+.rental-results__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.1rem 1.25rem 0.9rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.rental-results__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rental-filters .rental-results__title {
+  margin-bottom: -0.25rem;
+}
+
+.rental-results__count {
+  margin: 0;
+  color: var(--steel);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rental-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: auto;
+}
+
+.rental-card {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s var(--ease);
+}
+
+.rental-card:hover,
+.rental-card.is-active {
+  background: var(--plate);
+}
+
+.rental-card.is-active .rental-card__name {
+  color: var(--cobalt);
+}
+
+.rental-card__photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--plate);
+}
+
+.rental-card__body {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.rental-card__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.rental-card__addr,
+.rental-card__facts {
+  margin: 0;
+  color: var(--steel);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.rental-card__price {
+  margin: 0.3rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rental-card__distance {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.15rem 0 0;
+  color: var(--cobalt);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.rental-empty {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin: 1.25rem;
+  color: var(--steel);
+}
+
+.rental-empty p {
+  margin: 0;
+}
+
+/* ─── Pin search ─── */
+.rental-map.is-droppable .leaflet-grab {
+  cursor: crosshair;
+}
+
+.rental-map.is-droppable .leaflet-dragging .leaflet-grab {
+  cursor: grabbing;
+}
+
+.rental-root path.rental-radius {
+  stroke: var(--cobalt);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  fill: var(--cobalt);
+  fill-opacity: 0.08;
+}
+
+/* Classic drop pin: a rotated rounded square whose sharp corner is the point. */
+.rental-drop {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--floor);
+  border-radius: 50% 50% 50% 0;
+  background: var(--cobalt);
+  rotate: -45deg;
+  box-shadow: 0 3px 8px -2px rgb(23 26 44 / 0.5);
+  cursor: grab;
+}
+
+.rental-drop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--floor);
+}
+
+.leaflet-dragging .rental-drop {
+  cursor: grabbing;
+}
+
+.rental-pinbar {
+  position: absolute;
+  z-index: 1000;
+  top: 0.75rem;
+  left: 3.5rem;
+  right: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  width: fit-content;
+  max-width: calc(100% - 4.25rem);
+  margin-left: auto;
+  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--floor);
+  color: var(--ink);
+  font-size: 0.875rem;
+  box-shadow: 0 10px 24px -14px rgb(23 26 44 / 0.45);
+}
+
+.rental-pinbar--hint {
+  flex-wrap: nowrap;
+  max-width: min(30rem, calc(100% - 4.25rem));
+}
+
+.rental-pinbar__text {
+  line-height: 1.35;
+}
+
+@media (max-width: 600px) {
+  .rental-pinbar--hint {
+    flex-wrap: wrap;
+  }
+
+  .rental-pinbar__text {
+    flex: 1 1 12rem;
+  }
+
+  .rental-pinbar {
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+  }
+
+  .rental-pinbar__km span {
+    min-height: 1.85rem;
+    padding: 0 0.4rem;
+  }
+
+  .rental-pinbar__btn {
+    min-height: 1.85rem;
+  }
+}
+
+.rental-pinbar__radius {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.rental-pinbar__radius legend {
+  float: left;
+  margin-right: 0.35rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.rental-pinbar__km {
+  position: relative;
+}
+
+.rental-pinbar__km input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.rental-pinbar__km span {
+  display: inline-grid;
+  place-items: center;
+  min-height: 2rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rental-pinbar__km input:checked + span {
+  border-color: var(--cobalt);
+  background: var(--cobalt);
+  color: var(--on-cobalt);
+  font-weight: 600;
+}
+
+.rental-pinbar__km input:focus-visible + span {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.rental-pinbar__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2rem;
+  padding: 0 0.65rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--floor);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rental-pinbar__btn--quiet {
+  border-color: var(--rule-strong);
+  background: none;
+  color: var(--ink);
+}
+
+.rental-pinbar__btn:hover {
+  border-color: var(--cobalt);
+}
+
+/* ─── Map ─── */
+.rental-map-pane {
+  position: relative;
+  isolation: isolate;
+  min-height: 22rem;
+  overflow: hidden;
+}
+
+.rental-map,
+.rental-map-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rental-map-fallback {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--plate);
+  color: var(--steel);
+}
+
+.rental-root .leaflet-container {
+  background: var(--plate);
+  font-family: var(--font-body);
+}
+
+.rental-root .leaflet-bar {
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.rental-root .leaflet-bar a {
+  background: var(--floor);
+  color: var(--ink);
+  border-bottom-color: var(--rule);
+}
+
+.rental-root .leaflet-bar a:hover {
+  background: var(--plate);
+}
+
+.rental-root .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--floor) 85%, transparent);
+  color: var(--steel);
+}
+
+.rental-root .leaflet-control-attribution a {
+  color: var(--cobalt);
+}
+
+.rental-root .leaflet-tile-pane {
+  filter: grayscale(0.85) contrast(0.95) brightness(1.02);
+}
+
+html.dark .rental-root .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) grayscale(0.8) brightness(0.85) contrast(0.9);
+}
+
+.rental-pin {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--floor);
+  border-radius: 3px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.rental-pin.is-active {
+  width: 18px;
+  height: 18px;
+  background: var(--cobalt);
+  box-shadow: 0 0 0 1px var(--cobalt), 0 0 0 6px color-mix(in srgb, var(--cobalt) 25%, transparent);
+}
+
+/* ─── Detail ─── */
+.rental-detail,
+.rental-missing {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.5rem var(--gutter) 4rem;
+}
+
+.rental-detail__nav {
+  margin: 0 0 1.5rem;
+}
+
+.rental-detail__nav a,
+.rental-missing a {
+  color: var(--cobalt);
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+
+.rental-detail__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(19rem, 0.85fr);
+  gap: 2.5rem clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.rental-detail__visuals,
+.rental-detail__meta {
+  min-width: 0;
+}
+
+.rental-detail__meta {
+  position: sticky;
+  top: calc(var(--bar-h) + 1.5rem);
+}
+
+.rental-detail__title,
+.rental-missing h1 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.rental-detail__addr,
+.rental-detail__facts {
+  margin: 0 0 0.25rem;
+  color: var(--steel);
+}
+
+.rental-detail__price {
+  margin: 1.5rem 0 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.rental-detail__sample {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--steel);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.rental-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.875rem;
+  padding: 0.7rem 1.25rem;
+  border: 1.5px solid var(--cobalt);
+  border-radius: var(--radius);
+  background: var(--cobalt);
+  color: var(--on-cobalt);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease);
+}
+
+.rental-cta:hover {
+  background: var(--cobalt-hover);
+  border-color: var(--cobalt-hover);
+}
+
+.rental-cta-note {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--plate);
+  font-size: 0.9375rem;
+}
+
+.rental-detail__h {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rental-overview,
+.rental-facts {
+  margin-top: 2.25rem;
+}
+
+.rental-overview p {
+  margin: 0;
+  max-width: 40rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.rental-facts__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.5rem;
+  margin: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.rental-facts__cell {
+  margin: 0;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rental-facts__cell dt {
+  color: var(--steel);
+  font-size: 0.875rem;
+}
+
+.rental-facts__cell dd {
+  margin: 0.2rem 0 0;
+  font-weight: 600;
+}
+
+.rental-gallery__hero {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--plate);
+}
+
+.rental-gallery__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.625rem;
+  margin-top: 0.625rem;
+}
+
+.rental-gallery__thumb {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--plate);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.rental-gallery__thumb:hover {
+  opacity: 1;
+}
+
+.rental-gallery__thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.rental-gallery__thumb.is-active {
+  opacity: 1;
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 1.5px var(--cobalt);
+}
+
+.rental-area {
+  margin-top: 3rem;
+}
+
+.rental-area__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.rental-area__tabs button {
+  min-height: 2.25rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rental-area__tabs button:hover {
+  border-color: var(--ink);
+}
+
+.rental-area__tabs button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--floor);
+}
+
+.rental-area__note {
+  margin: 1rem 0;
+  max-width: 40rem;
+}
+
+.rental-area__map {
+  position: relative;
+  isolation: isolate;
+  min-height: 20rem;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+}
+
+.rental-area__map .rental-map,
+.rental-area__map .rental-map-fallback {
+  position: absolute;
+  inset: 0;
+}
+
+/* ─── Small screens ─── */
+@media (max-width: 960px) {
+  .rental-browse {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .rental-rail,
+  .rental-results {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .rental-filters-toggle {
+    display: flex;
+  }
+
+  .rental-filters {
+    display: none;
+    padding-top: 0;
+  }
+
+  .rental-filters.is-open {
+    display: flex;
+  }
+
+  .rental-rail {
+    overflow: visible;
+  }
+
+  .rental-results {
+    min-height: 18rem;
+  }
+
+  .rental-list {
+    overflow: visible;
+  }
+
+  /* Phone order: filters, map, then the list it drives. */
+  .rental-map-pane {
+    order: 1;
+    min-height: 55vh;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .rental-results {
+    order: 2;
+  }
+
+  .rental-detail__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Phone order: photos, then name and price, then area context. */
+  .rental-detail__visuals {
+    display: contents;
+  }
+
+  .rental-gallery {
+    order: 1;
+  }
+
+  .rental-detail__meta {
+    position: static;
+    order: 2;
+  }
+
+  .rental-area {
+    order: 3;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .rental-bar__note {
+    display: none;
+  }
+
+  .rental-bar__mark {
+    margin-right: auto;
+  }
+
+  .rental-card {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .rental-facts__grid {
+    grid-template-columns: 1fr;
+  }
+}

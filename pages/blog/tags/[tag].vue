@@ -1,7 +1,10 @@
 <template>
   <div class="blog-page">
     <header class="blog-header">
-      <NuxtLink to="/blog" class="blog-back">← All posts</NuxtLink>
+      <NuxtLink to="/blog" class="blog-back">
+        <Icon name="mdi:arrow-left" size="16" />
+        All posts
+      </NuxtLink>
       <h1 class="blog-header__title">{{ tagLabel }}</h1>
       <p class="blog-header__lead">
         {{ posts?.length ?? 0 }} {{ posts?.length === 1 ? 'post' : 'posts' }} tagged
@@ -10,7 +13,7 @@
     </header>
 
     <div v-if="posts?.length" class="blog-index__grid">
-      <article v-for="post in posts" :key="post._path" class="blog-card panel">
+      <article v-for="post in posts" :key="post._path" class="blog-card">
         <NuxtLink :to="post._path">
           <img
             :src="post.cover || '/blog/cover-placeholder.svg'"

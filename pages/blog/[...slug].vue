@@ -1,10 +1,12 @@
 <template>
   <div class="blog-page">
-    <NuxtLink to="/blog" class="blog-back">← All posts</NuxtLink>
+    <NuxtLink to="/blog" class="blog-back">
+      <Icon name="mdi:arrow-left" size="16" />
+      All posts
+    </NuxtLink>
 
     <article v-if="page" class="blog-article">
-      <img v-if="page.cover" :src="page.cover" :alt="page.title" class="blog-article__cover" width="960" height="540" />
-
+      <header class="blog-article__head">
       <div class="blog-article__meta">
         <time v-if="page.date" class="blog-article__date" :datetime="page.date">
           {{ formatDate(page.date) }}
@@ -18,6 +20,9 @@
 
       <h1 class="blog-article__title">{{ page.title }}</h1>
       <p v-if="page.description" class="blog-article__description">{{ page.description }}</p>
+      </header>
+
+      <img v-if="page.cover" :src="page.cover" :alt="page.title" class="blog-article__cover" width="960" height="540" />
 
       <aside v-if="page.tldr" class="blog-tldr">
         <p class="blog-tldr__label">TL;DR</p>
@@ -45,7 +50,7 @@
     <div v-else class="blog-article">
       <h1 class="blog-article__title">Post not found</h1>
       <p class="blog-article__description">This article does not exist or has been moved.</p>
-      <NuxtLink to="/blog" class="blog-back">← Back to blog</NuxtLink>
+      <NuxtLink to="/blog" class="q-button">Back to all posts</NuxtLink>
     </div>
   </div>
 </template>

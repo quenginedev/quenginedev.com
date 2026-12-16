@@ -1,10 +1,10 @@
 <template>
-  <aside class="blog-cta panel">
+  <aside class="blog-cta">
     <h2 class="blog-section-heading">{{ headline }}</h2>
     <p class="blog-cta__body">{{ body }}</p>
     <a
       :href="linkedInUrl"
-      class="blog-cta__btn"
+      class="q-button"
       target="_blank"
       rel="noopener noreferrer"
     >

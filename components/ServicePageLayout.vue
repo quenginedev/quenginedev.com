@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ServiceOffering } from '~/data/services'
 import { contact } from '~/data/portfolio'
-import { buildServiceJsonLd, jsonLdScript, LINKEDIN_URL } from '~/composables/useStructuredData'
+import { buildServiceJsonLd, jsonLdScript } from '~/composables/useStructuredData'
 
 const props = defineProps<{
   service: ServiceOffering
@@ -30,238 +30,118 @@ useHead({
     }),
   ),
 })
+
+const narrative = computed(() => [
+  { title: 'The problem', body: props.service.problem },
+  { title: 'What it costs you', body: props.service.agitate },
+  { title: 'What I do', body: props.service.solution },
+])
 </script>
 
 <template>
-  <div class="page-service">
-    <section class="section service-hero">
-      <SectionReveal>
-        <span class="label-caps" data-reveal>Contracting</span>
-        <h1 class="service-hero__title" data-reveal>{{ service.h1 }}</h1>
-        <p class="service-hero__lead" data-reveal>{{ service.description }}</p>
-        <div class="service-hero__keywords" data-reveal>
-          <span v-for="kw in service.keywords" :key="kw" class="lane-chip">{{ kw }}</span>
-        </div>
-      </SectionReveal>
+  <div class="q-wrap page-service">
+    <header class="q-page-head">
+      <NuxtLink to="/hire" class="q-page-head__crumb">All services</NuxtLink>
+      <h1 class="q-page-head__title">{{ service.h1 }}</h1>
+      <p class="q-page-head__lead">{{ service.description }}</p>
+      <div class="q-page-head__actions">
+        <a :href="`mailto:${contact.email}`" class="q-button">
+          <Icon name="mdi:email-outline" size="18" />
+          Email me
+        </a>
+        <NuxtLink to="/hire" class="q-button q-button--ghost">See engagement models</NuxtLink>
+      </div>
+      <ul class="q-tags service-keywords" aria-label="Related topics">
+        <li v-for="kw in service.keywords" :key="kw" class="q-tag">{{ kw }}</li>
+      </ul>
+    </header>
+
+    <section class="q-block service-narrative" aria-label="Why this matters">
+      <ul class="q-narrative">
+        <li v-for="part in narrative" :key="part.title">
+          <h2 class="service-narrative__title">{{ part.title }}</h2>
+          <p>{{ part.body }}</p>
+        </li>
+      </ul>
     </section>
 
-    <section class="section">
-      <SectionReveal>
-        <div class="section-header">
-          <span class="section-index">01</span>
-          <h2 class="section-title" data-reveal>The Problem</h2>
+    <section class="q-block" aria-labelledby="service-get">
+      <div class="service-get">
+        <div>
+          <h2 id="service-get" class="q-h2 service-get__title">What you get</h2>
+          <ul class="q-checklist">
+            <li v-for="item in service.deliverables" :key="item">
+              <Icon name="mdi:check-circle-outline" size="20" />
+              <span>{{ item }}</span>
+            </li>
+          </ul>
         </div>
-        <article class="panel panel--glow service-pas" data-reveal>
-          <p>{{ service.problem }}</p>
-        </article>
-      </SectionReveal>
-    </section>
-
-    <section class="section">
-      <SectionReveal>
-        <div class="section-header">
-          <span class="section-index">02</span>
-          <h2 class="section-title" data-reveal>What's at Stake</h2>
-        </div>
-        <article class="panel panel--glow service-pas" data-reveal>
-          <p>{{ service.agitate }}</p>
-        </article>
-      </SectionReveal>
-    </section>
-
-    <section class="section">
-      <SectionReveal :stagger="0.06">
-        <div class="section-header">
-          <span class="section-index">03</span>
-          <h2 class="section-title" data-reveal>The Solution</h2>
-        </div>
-        <article class="panel panel--glow service-pas" data-reveal>
-          <p>{{ service.solution }}</p>
-        </article>
-
-        <div class="service-deliverables-header" data-reveal>
-          <h3 class="service-deliverables-title">What You Get</h3>
-        </div>
-        <ul class="service-deliverables">
-          <li
-            v-for="(item, i) in service.deliverables"
-            :key="item"
-            class="panel panel--glow service-deliverable"
-            data-reveal
-          >
-            <span class="service-deliverable__index">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span>{{ item }}</span>
-          </li>
-        </ul>
-      </SectionReveal>
-    </section>
-
-    <section class="section">
-      <SectionReveal>
-        <div class="section-header">
-          <span class="section-index">04</span>
-          <h2 class="section-title" data-reveal>Stack</h2>
-        </div>
-        <div class="service-stack" data-reveal>
-          <span v-for="tech in service.stack" :key="tech" class="lane-chip">{{ tech }}</span>
-        </div>
-      </SectionReveal>
-    </section>
-
-    <section class="section service-cta-section">
-      <SectionReveal>
-        <article class="panel panel--glow panel--accent service-cta" data-reveal>
-          <h2 class="service-cta__title">Start Your Project</h2>
-          <p class="service-cta__copy">
-            Tell me about your goals on LinkedIn. Book a discovery call and get a scoped plan for your platform.
-          </p>
-          <a
-            :href="LINKEDIN_URL"
-            class="service-cta__btn"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Connect on LinkedIn ↗
-          </a>
-        </article>
-      </SectionReveal>
+        <aside class="service-stack" aria-labelledby="service-stack">
+          <h3 id="service-stack" class="q-h3">Stack</h3>
+          <ul class="q-tags">
+            <li v-for="tech in service.stack" :key="tech" class="q-tag">{{ tech }}</li>
+          </ul>
+        </aside>
+      </div>
     </section>
   </div>
 </template>
 
 <style scoped>
-.service-hero {
-  padding-block: clamp(2rem, 6vw, 4rem) var(--space-2xl);
+.page-service {
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
 }
 
-.service-hero__title {
+.page-service :deep(.q-page-head__title) {
+  font-size: clamp(2.75rem, 6vw, 5.25rem);
+  max-width: 18ch;
+}
+
+.service-narrative {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.service-keywords {
+  margin-top: 2rem;
+}
+
+/* .q-narrative h3 styles live in site.css; these rows use h2 for outline order */
+.service-narrative__title {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+  font-size: 1.875rem;
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin: var(--space-md) 0 var(--space-lg);
-  max-width: 28ch;
+  line-height: 1;
 }
 
-.service-hero__lead {
-  font-size: clamp(1rem, 2vw, 1.125rem);
-  line-height: 1.6;
-  color: var(--text-muted);
-  max-width: 52ch;
-  margin: 0 0 var(--space-xl);
-}
-
-.service-hero__keywords {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-}
-
-.service-pas {
-  padding: var(--space-xl);
-  max-width: 52rem;
-}
-
-.service-pas p {
-  margin: 0;
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--text-muted);
-}
-
-.service-deliverables-header {
-  margin-top: var(--space-3xl);
-  margin-bottom: var(--space-lg);
-}
-
-.service-deliverables-title {
-  font-family: var(--font-display);
-  font-size: clamp(1rem, 2.5vw, 1.25rem);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  margin: 0;
-}
-
-.service-deliverables {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.service-get {
   display: grid;
-  gap: var(--space-md);
+  gap: 2.5rem 4rem;
 }
 
-.service-deliverable {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-lg);
-  padding: var(--space-lg) var(--space-xl);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--text-muted);
+@media (min-width: 900px) {
+  .service-get {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  }
 }
 
-.service-deliverable__index {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--gold-dim);
-  flex-shrink: 0;
-  padding-top: 0.15em;
+.service-get__title {
+  margin-bottom: 2rem;
 }
 
 .service-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  align-self: end;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink);
 }
 
-.service-cta-section {
-  padding-bottom: var(--space-4xl);
+.service-stack .q-h3 {
+  margin-bottom: 1rem;
 }
 
-.service-cta {
-  padding: var(--space-2xl);
-  text-align: center;
-  max-width: 36rem;
-  margin-inline: auto;
-}
-
-.service-cta__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 3vw, 1.5rem);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  margin: 0 0 var(--space-md);
-}
-
-.service-cta__copy {
-  margin: 0 0 var(--space-xl);
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-
-.service-cta__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.75rem 1.5rem;
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--text);
-  background: var(--accent);
-  border: 1px solid var(--accent-bright);
-  transition: background 0.25s ease, box-shadow 0.25s ease;
-}
-
-.service-cta__btn:hover {
-  background: var(--accent-bright);
-  box-shadow: 0 0 24px var(--accent-glow);
+.service-stack .q-tag {
+  font-size: 0.9375rem;
+  color: var(--ink);
 }
 </style>

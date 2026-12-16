@@ -3,12 +3,13 @@
     <header class="blog-header">
       <h1 class="blog-header__title">Blog</h1>
       <p class="blog-header__lead">
-        Tutorials and architecture notes on systems, agents, and the tooling I use to ship them.
+        Notes from building payment platforms and software factories: agent harnesses, validation
+        contracts, and the architecture tests that keep them honest.
       </p>
     </header>
 
     <div v-if="posts?.length" class="blog-index__grid">
-      <article v-for="post in posts" :key="post._path" class="blog-card panel">
+      <article v-for="post in posts" :key="post._path" class="blog-card">
         <NuxtLink :to="post._path">
           <img
             :src="post.cover || '/blog/cover-placeholder.svg'"

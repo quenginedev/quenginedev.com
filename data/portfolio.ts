@@ -45,6 +45,7 @@ export interface Project {
   url?: string
   repo?: string
   logo?: string
+  caseStudy?: string
 }
 
 export interface SkillCategory {
@@ -463,7 +464,7 @@ export const polyglotLanguages: PolyglotLanguage[] = [
     name: 'Python',
     proficiency: 'active',
     focus:
-      'AI agent pipelines, harness scripts, data tooling, and backend prototyping — the default reach for LLM-powered systems.',
+      'AI agent pipelines, harness scripts, data tooling, and backend prototyping. The default reach for LLM-powered systems.',
     icon: 'mdi:language-python',
   },
   {
@@ -593,7 +594,7 @@ export const experience: Experience[] = [
     endDate: null,
     highlights: [
       'Sole architect of 5+ core backend services and APIs for payment, campaign, and messaging across African markets',
-      'Scaled payment volume from $50K to $900K+/mo — 1M+ transactions/month with 99%+ uptime under high-traffic load',
+      'Scaled payment volume from $50K to $900K+/mo at 99%+ uptime under high-traffic load',
       'Built event-driven delivery on AWS Step Functions and SQS; cut API latency 65% via Redis caching and query optimization',
       'Mentored up to 4 engineers on service ownership, reviews, and delivery practices',
       'Strengthened data handling and access controls for financial and customer PII workloads',
@@ -669,6 +670,13 @@ export const experience: Experience[] = [
 ]
 
 export const projects: Project[] = [
+  {
+    name: 'Rentals for Accra',
+    description:
+      'Rental marketplace prototype: map search, identity checks, landlord approvals, and escrow payments released only when the renter has the keys. Search and listings built by my agent harness against an 11-check contract.',
+    stack: ['Nuxt', 'Vue', 'TypeScript', 'Leaflet', 'OpenStreetMap'],
+    caseStudy: '/work/rental',
+  },
   {
     name: 'HMS',
     description:

@@ -6,7 +6,7 @@ export default defineNuxtConfig({
 	app: {
 		head: {
 			link: [
-				{ rel: "icon", type: "image/png", href: "/me.png" },
+				{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
 				{ rel: "alternate", type: "application/rss+xml", title: "quenginedev Blog", href: "/feed.xml" },
 			],
 		},
@@ -49,14 +49,15 @@ export default defineNuxtConfig({
 	colorMode: {
 		classSuffix: "",
 		preference: "system",
-		fallback: "dark",
+		fallback: "light",
 		storageKey: "quenginedev-color-mode",
 	},
 
 	googleFonts: {
 		families: {
-			Syne: [400, 500, 600, 700, 800],
-			"Instrument Sans": [400, 500, 600, 700],
+			"Big Shoulders Display": [500, 700, 800],
+			"Big Shoulders Stencil Display": [800],
+			"Hanken Grotesk": [400, 500, 600, 700],
 		},
 		display: "swap",
 		preload: true,
@@ -69,18 +70,18 @@ export default defineNuxtConfig({
 	vuetify: {
 		vuetifyOptions: {
 			theme: {
-				defaultTheme: 'dark',
+				defaultTheme: 'light',
 				themes: {
 					dark: {
 						colors: {
-							background: '#0A0C0F',
-							surface: '#0F1216',
+							background: '#10121C',
+							surface: '#181B28',
 						},
 					},
 					light: {
 						colors: {
-							background: '#F2F6F4',
-							surface: '#FFFFFF',
+							background: '#E4E6DF',
+							surface: '#F2F3EE',
 						},
 					},
 				},

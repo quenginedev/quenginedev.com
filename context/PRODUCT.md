@@ -20,20 +20,22 @@ Context: quick scan on mobile or desktop, often between meetings; they need sign
 
 - Communicate senior full-stack credibility with concrete outcomes (HustleSasa scale, module federation, serverless, edge)
 - Feel premium and intentional — not another AI-generated dev portfolio
-- Unify homepage and blog under one visual system (Accra Signal Brutalism)
+- Unify homepage and blog under one visual system (The Line, see DESIGN.md)
 - Preserve SEO, nav labels, and existing content structure while elevating craft
 
-Success: cohesive dark-tech aesthetic, WCAG AA contrast, reduced-motion respect, zero AI-slop tells (per validation contract).
+Success: cohesive factory-floor aesthetic, WCAG AA contrast, reduced-motion respect, zero AI-slop tells (per validation contract).
 
-## Brand Identity — Accra Signal Brutalism
+## Brand Identity: The Line
 
-**Name rationale:** *Accra* anchors origin and context (Ghana, West Africa tech hub) without performative locale strips. *Signal* reflects the site's voice: direct engineering signal over marketing fluff. *Brutalism* describes the visual grammar — full borders, 1px grid seams, uppercase Syne display, teal/gold accents on near-black surfaces, HUD-corner navigation, no soft SaaS card mush.
+The December 2026 redesign replaced Accra Signal Brutalism, the near-black HUD with teal and gold.
+The site now reads as a factory floor: concrete and indigo ink, cobalt machine paint, and stencil type for the name.
+A live conveyor in the hero shows how Ernest's software factories move work from intake to production.
 
-**Personality (3 words:** mechanical, grounded, precise)
+**Personality (3 words):** industrious, exact, plain-spoken
 
 **Voice:** Confident practitioner. Outcome-led copy. No hype adjectives. Technical specificity over generic "passionate developer" filler.
 
-**Emotional target:** Trust through craft — "this person ships production systems and cares how things look and read."
+**Emotional target:** Trust through craft: "this person ships production systems and can show the process."
 
 ## Anti-references
 
@@ -47,7 +49,7 @@ Success: cohesive dark-tech aesthetic, WCAG AA contrast, reduced-motion respect,
 
 ## Design Principles
 
-1. **Preserve, don't rebrand** — evolve Accra Signal Brutalism; tokens and voice stay recognizable across iterations
+1. **One bold move** — the line is the memorable element; everything around it stays quiet and ruled
 2. **Show systems thinking** — layout reflects engineering (grids, lanes, timelines) not marketing templates
 3. **Restrained motion** — GSAP reveals and one marquee belt earn their place; no uniform fade-on-every-section reflex
 4. **Practice what you preach** — portfolio quality should match the engineering standards described in copy
@@ -75,7 +77,6 @@ Success: cohesive dark-tech aesthetic, WCAG AA contrast, reduced-motion respect,
 ## Constraints
 
 - **Baseline:** build on current uncommitted WIP; no revert
-- **Redesign mode:** preserve Accra Signal Brutalism
 - **Design-taste dials (dev portfolio):** `DESIGN_VARIANCE ~7`, `MOTION_INTENSITY ~6`, `VISUAL_DENSITY ~4` — asymmetric brutalist grids allowed; motion purposeful not cinematic; airy section rhythm without cockpit density
 - **Implementation:** ponytail full — reuse tokens and components before adding new abstractions
 - **Approved removals (future tasks):** custom cursor (`useCustomCursor.ts`); hero locale strip (`hero__location`); keep footer + blog author Accra context

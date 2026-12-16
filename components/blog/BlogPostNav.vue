@@ -1,11 +1,11 @@
 <template>
   <nav v-if="prev || next" class="blog-post-nav" aria-label="Post navigation">
-    <NuxtLink v-if="prev" :to="prev._path" class="blog-post-nav__link blog-post-nav__link--prev panel">
-      <span class="blog-post-nav__eyebrow">← Previous</span>
+    <NuxtLink v-if="prev" :to="prev._path" class="blog-post-nav__link blog-post-nav__link--prev">
+      <span class="blog-post-nav__eyebrow"><Icon name="mdi:arrow-left" size="16" />Previous post</span>
       <span class="blog-post-nav__title">{{ prev.title }}</span>
     </NuxtLink>
-    <NuxtLink v-if="next" :to="next._path" class="blog-post-nav__link blog-post-nav__link--next panel">
-      <span class="blog-post-nav__eyebrow">Next →</span>
+    <NuxtLink v-if="next" :to="next._path" class="blog-post-nav__link blog-post-nav__link--next">
+      <span class="blog-post-nav__eyebrow">Next post<Icon name="mdi:arrow-right" size="16" /></span>
       <span class="blog-post-nav__title">{{ next.title }}</span>
     </NuxtLink>
   </nav>
