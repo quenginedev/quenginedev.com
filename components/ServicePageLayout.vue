@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ServiceOffering } from '~/data/services'
 import { contact } from '~/data/portfolio'
+import { sprints } from '~/data/hire'
 import { buildServiceJsonLd, jsonLdScript } from '~/composables/useStructuredData'
 
 const props = defineProps<{
@@ -31,6 +32,8 @@ useHead({
   ),
 })
 
+const sprint = sprints.find((item) => item.servicePath === props.service.path)
+
 const narrative = computed(() => [
   { title: 'The problem', body: props.service.problem },
   { title: 'What I do', body: props.service.solution },
@@ -44,11 +47,11 @@ const narrative = computed(() => [
       <h1 class="q-page-head__title">{{ service.h1 }}</h1>
       <p class="q-page-head__lead">{{ service.description }}</p>
       <div class="q-page-head__actions">
-        <a :href="`mailto:${contact.email}`" class="q-button">
-          <Icon name="mdi:email-outline" size="18" />
-          Email me
+        <a :href="contact.booking" class="q-button" target="_blank" rel="noopener noreferrer">
+          <Icon name="mdi:calendar-blank-outline" size="18" />
+          Book a 30-minute call
         </a>
-        <NuxtLink to="/hire" class="q-button q-button--ghost">See engagement models</NuxtLink>
+        <NuxtLink to="/hire" class="q-button q-button--ghost">See prices</NuxtLink>
       </div>
     </header>
 
@@ -59,6 +62,10 @@ const narrative = computed(() => [
           <p>{{ part.body }}</p>
         </li>
       </ul>
+    </section>
+
+    <section v-if="sprint" class="q-block service-sprint" aria-label="Fixed-price sprint">
+      <SprintCard :sprint="sprint" :show-service-link="false" />
     </section>
 
     <section class="q-block" aria-labelledby="service-get">
@@ -84,6 +91,10 @@ const narrative = computed(() => [
 </template>
 
 <style scoped>
+.service-sprint :deep(.q-offer) {
+  max-width: 46rem;
+}
+
 .page-service {
   padding-bottom: clamp(4rem, 8vw, 6.5rem);
 }

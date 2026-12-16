@@ -8,17 +8,18 @@
         </h1>
         <div class="q-hero__intro">
           <p class="q-hero__pitch">
-            I build payment platforms that stay up under load, and the agent pipelines that ship changes to
-            them with proof attached.
+            I make AI features as reliable as the payment systems I run, and build sales pipelines that work
+            without babysitting.
           </p>
           <p class="q-hero__role">
-            Lead backend architect at HustleSasa. Eight years in Node.js, TypeScript and AWS.
+            Lead backend architect at HustleSasa, keeping payments at 99%+ uptime. Eight years in Node.js,
+            TypeScript and AWS.
           </p>
           <div class="q-hero__actions">
-            <NuxtLink to="/hire" class="q-button">Work with me</NuxtLink>
-            <a :href="resumeLink" class="q-button q-button--ghost" target="_blank" rel="noopener noreferrer">
-              Read the résumé
+            <a :href="contact.booking" class="q-button" target="_blank" rel="noopener noreferrer">
+              Book a 30-minute call
             </a>
+            <NuxtLink to="/hire" class="q-button q-button--ghost">See the sprints</NuxtLink>
           </div>
         </div>
       </div>
@@ -60,18 +61,16 @@
 
     <section class="q-wrap q-block" aria-labelledby="services-title">
       <div class="q-block__head">
-        <h2 id="services-title" class="q-h2">Where I can help</h2>
+        <h2 id="services-title" class="q-h2">Two ways to start</h2>
+        <p class="q-lead">
+          A fixed-scope sprint at a fixed price. Need a backend lead instead?
+          <NuxtLink to="/services/backend-architecture" class="q-link">See the fractional role</NuxtLink>
+        </p>
       </div>
 
-      <ul class="q-rows">
-        <li v-for="row in serviceRows" :key="row.path" class="q-row">
-          <h3 class="q-row__title">
-            <NuxtLink :to="row.path">{{ row.title }}</NuxtLink>
-          </h3>
-          <p class="q-row__desc">{{ row.description }}</p>
-          <p class="q-row__meta">{{ row.stack }}</p>
-        </li>
-      </ul>
+      <div class="q-offers">
+        <SprintCard v-for="sprint in sprints" :key="sprint.id" :sprint="sprint" compact />
+      </div>
     </section>
 
     <section class="q-wrap q-block" aria-labelledby="experience-title">
@@ -228,11 +227,10 @@ import {
   experimenting,
   polyglotLanguages,
   projects,
-  resumeLink,
   socialLinks,
   toolGroups,
 } from '~/data/portfolio'
-import { getServiceBySlug } from '~/data/services'
+import { sprints } from '~/data/hire'
 
 const { data: latestPosts } = await useAsyncData('home-latest-posts', () => fetchPublishedBlogPosts())
 
@@ -247,29 +245,6 @@ const caseFacts = [
   { value: '300%', label: 'more frequent deploys' },
   { value: '4', label: 'engineers mentored' },
 ]
-
-const serviceCopy: Record<string, { title: string; description: string }> = {
-  'backend-architecture': {
-    title: 'Backend architecture',
-    description:
-      'A fractional backend lead for Node.js payment platforms on AWS.',
-  },
-  'ai-engineering-evals': {
-    title: 'AI engineering and evals',
-    description:
-      'Evals and release gates, so LLM features meet the same bar as the rest of your backend.',
-  },
-  'gtm-engineering': {
-    title: 'GTM engineering',
-    description:
-      'Lead routing and follow-up on Clay, n8n and HubSpot that runs without babysitting.',
-  },
-}
-
-const serviceRows = Object.entries(serviceCopy).flatMap(([slug, copy]) => {
-  const service = getServiceBySlug(slug)
-  return service ? [{ ...copy, path: service.path, stack: service.stack.join(', ') }] : []
-})
 
 function proficiencyLabel(level: string): string {
   const labels: Record<string, string> = {
@@ -297,9 +272,9 @@ function readingMinutes(post: BlogPost) {
   return readingTimeLabel(estimateReadingTime(textFromPage(post)))
 }
 
-const pageTitle = 'Ernest Hayford | Freelance Lead Backend Architect & GTM Engineer (Node.js, AWS, AI)'
+const pageTitle = 'Ernest Hayford | AI production readiness and GTM pipeline sprints'
 const pageDescription =
-  'Freelance Lead Backend Architect and GTM Engineer available for contract consulting. Node.js payment infrastructure, AWS microservices, AI agent orchestration, and production LLM evals. Accra-based, remote worldwide.'
+  'Fixed-scope sprints that make AI features production-ready and build GTM pipelines, from a lead backend architect who keeps payments at 99%+ uptime. Accra (GMT), working remote.'
 
 useHead({
   title: pageTitle,

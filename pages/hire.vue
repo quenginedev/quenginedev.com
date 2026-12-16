@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { contact } from '~/data/portfolio'
-import { hireMeta, hireOfferings, hireFaqs } from '~/data/hire'
-import { buildFaqPageJsonLd, jsonLdScript, LINKEDIN_URL } from '~/composables/useStructuredData'
+import { formatUsd, hireFaqs, hireMeta, retainers, sprints } from '~/data/hire'
+import { buildFaqPageJsonLd, jsonLdScript } from '~/composables/useStructuredData'
 
 const canonicalUrl = `${contact.site}/hire`
 
@@ -28,31 +28,62 @@ useHead({
       <h1 class="q-page-head__title">{{ hireMeta.h1 }}</h1>
       <p class="q-page-head__lead">{{ hireMeta.lead }}</p>
       <div class="q-page-head__actions">
-        <a :href="`mailto:${contact.email}`" class="q-button">
+        <a :href="contact.booking" class="q-button" target="_blank" rel="noopener noreferrer">
+          <Icon name="mdi:calendar-blank-outline" size="18" />
+          Book a 30-minute call
+        </a>
+        <a :href="`mailto:${contact.email}`" class="q-button q-button--ghost">
           <Icon name="mdi:email-outline" size="18" />
           Email me
-        </a>
-        <a :href="LINKEDIN_URL" class="q-button q-button--ghost" target="_blank" rel="noopener noreferrer">
-          <Icon name="mdi:linkedin" size="18" />
-          Message on LinkedIn
         </a>
       </div>
     </header>
 
-    <section class="q-block" aria-labelledby="hire-models">
+    <section class="q-block" aria-labelledby="hire-sprints">
       <div class="q-block__head">
-        <h2 id="hire-models" class="q-h2">Ways to work together</h2>
+        <h2 id="hire-sprints" class="q-h2">Start with a sprint</h2>
+        <p class="q-lead">Fixed scope, fixed price, agreed in writing before anything starts.</p>
+      </div>
+      <div class="q-offers">
+        <SprintCard v-for="sprint in sprints" :key="sprint.id" :sprint="sprint" />
+      </div>
+    </section>
+
+    <section class="q-block" aria-labelledby="hire-after">
+      <div class="q-block__head">
+        <h2 id="hire-after" class="q-h2">After the sprint</h2>
+        <p class="q-lead">If it worked, keep me on.</p>
       </div>
       <ul class="q-rows">
-        <li v-for="row in hireOfferings" :key="row.name" class="q-row hire-model">
+        <li v-for="row in retainers" :key="row.name" class="q-row">
           <h3 class="q-row__title">{{ row.name }}</h3>
-          <div class="hire-model__body">
-            <p class="q-row__desc">{{ row.scope }}</p>
-            <p class="q-row__meta"><span class="hire-model__key">Stack</span> {{ row.stack }}</p>
-            <p class="q-row__meta"><span class="hire-model__key">Terms</span> {{ row.engagementType }}</p>
-          </div>
+          <p class="q-row__desc">{{ row.scope }}</p>
+          <p class="q-row__meta">
+            <strong v-if="row.fromMonthly" class="hire-monthly">From {{ formatUsd(row.fromMonthly) }} a month</strong>
+            {{ row.terms }}
+          </p>
         </li>
       </ul>
+    </section>
+
+    <section class="q-block" aria-labelledby="hire-steps">
+      <div class="q-block__head">
+        <h2 id="hire-steps" class="q-h2">How it starts</h2>
+      </div>
+      <ol class="q-steps">
+        <li>
+          <h3>A 30-minute call</h3>
+          <p>We talk through the system and what is going wrong.</p>
+        </li>
+        <li>
+          <h3>Scope in writing</h3>
+          <p>You get the scope, timeline and price before any work starts.</p>
+        </li>
+        <li>
+          <h3>The sprint</h3>
+          <p>I build it and hand it over. Then you decide whether to keep me on.</p>
+        </li>
+      </ol>
     </section>
 
     <section class="q-block" aria-labelledby="hire-faq">
@@ -77,25 +108,10 @@ useHead({
   padding-bottom: clamp(4rem, 8vw, 6.5rem);
 }
 
-@media (min-width: 900px) {
-  .hire-model {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  }
-}
-
-.hire-model__body {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.hire-model__body .q-row__desc {
-  margin-bottom: 0.5rem;
-}
-
-.hire-model__key {
-  display: inline-block;
-  min-width: 3.5rem;
-  font-weight: 600;
+.hire-monthly {
+  display: block;
+  margin-bottom: 0.2rem;
   color: var(--ink);
+  font-weight: 600;
 }
 </style>

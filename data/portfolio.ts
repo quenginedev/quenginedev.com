@@ -4,6 +4,8 @@ export interface Contact {
   location: string
   email: string
   site: string
+  /** 30-minute intro call. */
+  booking: string
 }
 
 export interface SocialLink {
@@ -145,6 +147,7 @@ export const contact: Contact = {
   location: 'Accra, Ghana',
   email: 'quenginedev@gmail.com',
   site: 'https://quenginedev.com',
+  booking: 'https://cal.com/ernest-hayford-e2q3le/30min',
 }
 
 export const socialLinks: SocialLink[] = [

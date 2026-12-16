@@ -1009,6 +1009,156 @@ html.dark .q-line__item.is-fail .q-line__badge {
   line-height: 1.5;
 }
 
+/* ─── Sprint offers ─── */
+.q-offers {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 860px) {
+  .q-offers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.q-offer {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--plate);
+  scroll-margin-top: 6rem;
+  transition: border-color 0.3s var(--ease);
+}
+
+.q-offer:hover,
+.q-offer:focus-within,
+.q-offer:target {
+  border-top-color: var(--cobalt);
+}
+
+.q-offer__for {
+  margin: 0;
+  color: var(--steel);
+  font-size: 0.9375rem;
+}
+
+.q-offer__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.q-offer__name a {
+  text-decoration: none;
+}
+
+.q-offer--compact {
+  position: relative;
+}
+
+.q-offer--compact .q-offer__name a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.q-offer--compact:hover .q-offer__name {
+  color: var(--cobalt);
+}
+
+.q-offer__outcome {
+  margin: 0;
+  max-width: 34rem;
+  line-height: 1.5;
+}
+
+.q-offer__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0.4rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+.q-offer__price strong {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.q-offer__price span {
+  color: var(--steel);
+  font-size: 0.9375rem;
+}
+
+.q-offer .q-checklist {
+  margin: 0.25rem 0 0;
+}
+
+.q-offer .q-checklist li:first-child {
+  border-top: 0;
+}
+
+.q-offer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ─── Steps (a real sequence, so numbered) ─── */
+.q-steps {
+  display: grid;
+  gap: 1.5rem 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  border-top: 1px solid var(--ink);
+}
+
+@media (min-width: 860px) {
+  .q-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.q-steps li {
+  counter-increment: step;
+  padding-top: 1.25rem;
+}
+
+.q-steps h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.q-steps h3::before {
+  content: counter(step) '. ';
+  color: var(--cobalt);
+}
+
+.q-steps p {
+  margin: 0;
+  color: var(--steel);
+  line-height: 1.5;
+}
+
 /* ─── Experience ledger ─── */
 .q-ledger {
   margin: 0;
