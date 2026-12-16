@@ -33,7 +33,6 @@ useHead({
 
 const narrative = computed(() => [
   { title: 'The problem', body: props.service.problem },
-  { title: 'What it costs you', body: props.service.agitate },
   { title: 'What I do', body: props.service.solution },
 ])
 </script>
@@ -51,9 +50,6 @@ const narrative = computed(() => [
         </a>
         <NuxtLink to="/hire" class="q-button q-button--ghost">See engagement models</NuxtLink>
       </div>
-      <ul class="q-tags service-keywords" aria-label="Related topics">
-        <li v-for="kw in service.keywords" :key="kw" class="q-tag">{{ kw }}</li>
-      </ul>
     </header>
 
     <section class="q-block service-narrative" aria-label="Why this matters">
@@ -100,10 +96,6 @@ const narrative = computed(() => [
 .service-narrative {
   border-top: 0;
   padding-top: 0;
-}
-
-.service-keywords {
-  margin-top: 2rem;
 }
 
 /* .q-narrative h3 styles live in site.css; these rows use h2 for outline order */

@@ -3,8 +3,7 @@
     <div class="q-wrap q-closer__inner">
       <h2 id="closer-title" class="q-closer__title">Tell me what you're building.</h2>
       <p class="q-closer__copy">
-        I take on fractional backend leadership, software factory setups, and eval work for AI features.
-        Send a few lines about the system and the deadline, and I'll reply with how I'd approach it.
+        Send a few lines about the system and the deadline. I'll reply with how I'd approach it.
       </p>
       <div class="q-closer__actions">
         <a :href="`mailto:${contact.email}`" class="q-button">

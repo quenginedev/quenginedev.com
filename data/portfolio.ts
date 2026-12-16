@@ -33,6 +33,8 @@ export interface Experience {
   period: string
   startDate: string
   endDate: string | null
+  /** One line for the homepage ledger. */
+  summary: string
   highlights: string[]
   logo?: string
   url?: string
@@ -40,7 +42,10 @@ export interface Experience {
 
 export interface Project {
   name: string
-  description: string
+  /** One line: what it is, by way of something familiar. */
+  like: string
+  /** One line: the catch that makes it different. */
+  difference: string
   stack: string[]
   url?: string
   repo?: string
@@ -449,32 +454,46 @@ export const polyglotLanguages: PolyglotLanguage[] = [
   {
     name: 'TypeScript',
     proficiency: 'production',
-    focus:
-      'Primary language for full-stack delivery: typed Vue/React frontends, Node services, shared contracts, and most production systems.',
+    focus: 'Strict mode, one set of types from frontend to backend.',
     icon: 'mdi:language-typescript',
   },
   {
     name: 'Rust',
     proficiency: 'experimenting',
-    focus:
-      'Systems programming experimentation: memory safety, concurrency, and performance patterns before production use.',
+    focus: 'The compiler catches what tests miss.',
     icon: 'mdi:language-rust',
   },
   {
     name: 'Python',
     proficiency: 'active',
-    focus:
-      'AI agent pipelines, harness scripts, data tooling, and backend prototyping. The default reach for LLM-powered systems.',
+    focus: 'Agent pipelines and data tooling.',
     icon: 'mdi:language-python',
   },
   {
     name: 'Mojo',
     proficiency: 'exploring',
-    focus:
-      'Early exploration for machine learning workloads: Python-like ergonomics with a path toward bare-metal performance for model-centric systems.',
+    focus: 'Python syntax with real types, for machine learning work.',
     icon: 'mdi:lightning-bolt-outline',
   },
 ]
+
+export interface ToolGroup {
+  name: string
+  items: string[]
+}
+
+/** What I reach for first, grouped by job. Not a fence: see `experimenting`. */
+export const toolGroups: ToolGroup[] = [
+  { name: 'Agent harnesses', items: ['Claude Code', 'Hermes', 'Pi'] },
+  { name: 'Databases', items: ['PostgreSQL', 'MongoDB', 'Redis', 'Drizzle'] },
+  { name: 'Services', items: ['Node.js', 'Hono', 'Express', 'GraphQL', 'REST'] },
+  { name: 'Cloud and edge', items: ['Cloudflare', 'AWS', 'Docker', 'Kubernetes', 'Serverless'] },
+  { name: 'Interface', items: ['Vue', 'Nuxt', 'React', 'Svelte'] },
+  { name: 'Agent practice', items: ['Validation contracts', 'Eval gates', 'LLM APIs', 'n8n'] },
+]
+
+/** Things I'm trying out lately. */
+export const experimenting: string[] = ['Cloudflare Durable Objects']
 
 export const aiEngineering: AiEngineering = {
   headline: 'AI engineer, not AI user',
@@ -592,6 +611,7 @@ export const experience: Experience[] = [
     period: 'Jul 2023 – Present',
     startDate: '2023-07',
     endDate: null,
+    summary: 'Architect of the payment, campaign and messaging services. Cut API latency by 65%.',
     highlights: [
       'Sole architect of 5+ core backend services and APIs for payment, campaign, and messaging across African markets',
       'Scaled payment volume from $50K to $900K+/mo at 99%+ uptime under high-traffic load',
@@ -609,6 +629,7 @@ export const experience: Experience[] = [
     period: 'Oct 2024 – Present',
     startDate: '2024-10',
     endDate: null,
+    summary: 'LLM evaluation frameworks and eval-gated agent workflows for production AI.',
     highlights: [
       'Designed and implemented LLM evaluation frameworks for production AI systems',
       'Built quality assurance pipelines for model output validation',
@@ -621,6 +642,7 @@ export const experience: Experience[] = [
     period: 'Sep 2021 – Jul 2023',
     startDate: '2021-09',
     endDate: '2023-07',
+    summary: 'Built the autofill engine (1,000+ transactions a minute) with 97% test coverage.',
     highlights: [
       'Built Autofill Engine processing 1,000+ transactions/minute',
       'Achieved 97% test coverage across core services',
@@ -635,6 +657,7 @@ export const experience: Experience[] = [
     period: 'Feb 2021 – Jun 2021',
     startDate: '2021-02',
     endDate: '2021-06',
+    summary: 'Led the engineering team through a product pivot and set the technical roadmap.',
     highlights: [
       'Led engineering team through product pivot and platform consolidation',
       'Defined technical roadmap and architecture for agritech products',
@@ -647,6 +670,7 @@ export const experience: Experience[] = [
     period: 'Jan 2020 – Feb 2021',
     startDate: '2020-01',
     endDate: '2021-02',
+    summary: 'Built a USSD platform for farmers, the Akoko Market marketplace and bulk SMS outreach.',
     highlights: [
       'Built USSD platform for farmer engagement at scale',
       'Developed Akoko Market marketplace and Farm Business School (FBS)',
@@ -660,6 +684,7 @@ export const experience: Experience[] = [
     period: '2017 – Present',
     startDate: '2017-01',
     endDate: null,
+    summary: 'Full-stack and AI automation work for startups and small businesses in West Africa.',
     highlights: [
       'Delivered full-stack and AI automation solutions for startups and SMEs across West Africa',
       'Built software factory patterns, internal tools, and agent workflows that multiply team output',
@@ -672,48 +697,51 @@ export const experience: Experience[] = [
 export const projects: Project[] = [
   {
     name: 'Rentals for Accra',
-    description:
-      'Rental marketplace prototype: map search, identity checks, landlord approvals, and escrow payments released only when the renter has the keys. Search and listings built by my agent harness against an 11-check contract.',
+    like: 'Map search for Accra rentals, with escrow on the rent.',
+    difference: 'The landlord is paid only after you have the keys.',
     stack: ['Nuxt', 'Vue', 'TypeScript', 'Leaflet', 'OpenStreetMap'],
     caseStudy: '/work/rental',
   },
   {
     name: 'HMS',
-    description:
-      'Full-stack hospital management system for clinics in Ghana: patient registration, OPD triage, billing, and role-based access',
+    like: 'Hospital record software, sized for one clinic in Ghana.',
+    difference: 'Front desk, doctor and cashier share one system, and each sees only their own screens.',
     stack: ['Vue 3', 'Hono', 'PostgreSQL', 'Drizzle', 'Better Auth', 'Cloudflare R2'],
     logo: '/logos/quengiendev.jpeg',
   },
   {
     name: 'Standalone Autofill Engine',
-    description: 'High-performance automotive data autofill engine rewritten in Rust',
+    like: 'Browser autofill for whole car loan applications, across many lender sites.',
+    difference: 'A Rust rewrite of an engine that ran over 1,000 transactions a minute.',
     stack: ['Rust'],
     logo: '/logos/simple-dealer.jpeg',
   },
   {
     name: 'Agent Revenue Pipeline',
-    description:
-      'Agent workflow: Clay enrichment and signal triggers feed n8n orchestration and HubSpot CRM. LLM agents handle lead research, routing, and outbound. Eval gates run before any prospect contact.',
+    like: 'A junior sales team run by AI agents. It finds leads, researches them and writes first.',
+    difference: 'Every lead and message passes automated checks before anyone is contacted.',
     stack: ['Clay', 'n8n', 'Make', 'HubSpot', 'Python', 'TypeScript', 'LLM APIs'],
     logo: '/logos/quengiendev.jpeg',
   },
   {
     name: 'My Approval',
-    description: 'Serverless platform for automating approval and workflow routing across departments',
+    like: 'Walking a form from desk to desk for signatures, without the paper.',
+    difference: 'Requests route themselves, so nobody chases the next approver.',
     stack: ['Nuxt', 'Serverless', 'AWS'],
-    url: 'https://myapproval.app',
     logo: '/logos/my-approval.png',
   },
   {
     name: 'Hami Express',
-    description: 'GraphQL library for building schema-first APIs with minimal boilerplate',
-    stack: ['GraphQL', 'Node.js', 'TypeScript'],
+    like: 'Firebase-style instant APIs on your own Express server and MongoDB.',
+    difference: 'Live updates built in. Apps hear about a change as it happens.',
+    stack: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'Socket.IO'],
     repo: 'https://github.com/quenginedev/hami-express',
     logo: '/logos/quengiendev.jpeg',
   },
   {
     name: 'SST Deploy',
-    description: 'GitHub Action for deploying SST applications to AWS with zero config',
+    like: 'Vercel-style push-to-deploy for SST apps on AWS.',
+    difference: 'It needs only your AWS keys. Everything else has a default.',
     stack: ['GitHub Actions', 'SST', 'AWS'],
     repo: 'https://github.com/quenginedev/sst-deploy',
     logo: '/logos/quengiendev.jpeg',

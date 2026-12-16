@@ -4,8 +4,8 @@
       <NuxtLink to="/#work" class="q-page-head__crumb">Work</NuxtLink>
       <h1 class="q-page-head__title">Rental search for Accra</h1>
       <p class="q-page-head__lead">
-        A working prototype of a rental marketplace. You filter homes, shops, and land across Accra, scan them
-        on a live map, and open any listing for photos, facts, and neighbourhood context.
+        A rental marketplace prototype. Search on a map, apply to the landlord, and pay into escrow that is
+        released when you get the keys.
       </p>
       <div class="q-page-head__actions">
         <NuxtLink :to="rentalBase" class="q-button">Open the demo</NuxtLink>
@@ -34,8 +34,7 @@
         />
       </div>
       <p class="q-preview__note">
-        This is the real app running inside the page. Filter the list, click the map to drop a pin and see what
-        is around it, or open a listing. Every listing and price is sample data.
+        The real app, running in the page. Every listing and price is sample data.
         <NuxtLink :to="rentalBase" class="q-link">Open it full screen</NuxtLink>
       </p>
     </section>
@@ -44,22 +43,13 @@
       <div class="q-prose-cols">
         <h2 id="what-title" class="q-h2">What it is</h2>
         <div class="q-case-prose">
-          <p>
-            Search and the map share one screen. Filter by property type, rental period, price, size, bedrooms,
-            bathrooms, and amenities, and the results list and the map pins update together. Hovering a listing
-            lights up its pin, and clicking a pin scrolls to the listing.
+<p>
+            Filters, results and the map share one screen and update together. Each listing has a gallery,
+            facts and a neighbourhood panel. The sample stock covers nine places across Accra, priced in cedis.
           </p>
           <p>
-            Each listing opens a detail page with a photo gallery, the property facts, a short overview, and an
-            area panel with tabs for the neighbourhood, schools, markets, gyms, and parks, next to a map with the
-            property pinned. The sample stock covers nine places in Cantonments, East Legon, Labone, Osu, Ridge,
-            and other parts of the city, priced in cedis.
-          </p>
-          <p>
-            From a listing, a renter can apply. The landlord approves or declines from their dashboard, and only
-            then does the renter pay. The money goes into escrow, not to the landlord. It is released when the
-            renter has visited, confirmed the place matches the listing, and has the keys. If something is wrong,
-            they report it instead and the money stays held.
+            A renter applies, the landlord approves, and only then does the renter pay. The money sits in escrow
+            until the renter has visited, checked the place and has the keys.
           </p>
         </div>
       </div>
@@ -82,15 +72,14 @@
         <div>
           <h2 id="how-title" class="q-h2">How it was built</h2>
           <div class="q-case-prose">
-            <p>
-              I wrote the contract first: eleven checks describing what a visitor must be able to see and do,
-              without naming a single file or library. I changed one before approving it, asking for real maps
-              instead of static mock pins.
+<p>
+              I wrote an eleven-check contract describing what a visitor must see and do, without naming files
+              or libraries. I changed one before approving it, to ask for real maps instead of mock pins.
             </p>
             <p>
-              The orchestrator split the work into two tasks, search and listing detail. A worker agent built each
-              one, and a separate validator agent tested it in a real browser at desktop and phone widths, in
-              light and dark mode, and with reduced motion on. Both tasks passed every check at their first gate.
+              An orchestrator split the work into search and listing detail. A worker agent built each, and a
+              validator agent tested it in a real browser on desktop and phone, light and dark, with reduced
+              motion on. Both passed every check at the first gate.
             </p>
           </div>
         </div>
@@ -111,16 +100,10 @@
       <div class="q-prose-cols">
         <h2 id="after-title" class="q-h2">What came after</h2>
         <div class="q-case-prose">
-          <p>
-            The eleven checks covered search and listing detail. After they passed, I extended the prototype into
-            the rest of a rental: identity checks for renters and landlords, applications and approvals, an escrow
-            payment portal for mobile money, card and bank transfer, handover booking, and repair requests.
-          </p>
-          <p>
-            Landlords get a dashboard for their properties, approvals, payments and maintenance, and can add a
-            property by dropping a pin on the map. The demo lets you switch between renter and landlord, so you can
-            play both sides of one tenancy. Those additions came after the contract, so they are not in the
-            eleven checks above.
+<p>
+            After the checks passed, I added identity checks, applications and approvals, escrow payment by
+            mobile money, card or bank, handover booking, repair requests and a landlord dashboard. The demo lets
+            you switch between renter and landlord. None of this was in the eleven checks.
           </p>
         </div>
       </div>
@@ -130,11 +113,10 @@
       <div class="q-prose-cols">
         <h2 id="scope-title" class="q-h2">What it leaves out</h2>
         <div class="q-case-prose">
-          <p>
-            It is still a prototype. Nothing leaves the browser: there are no real accounts, no Ghana Card check,
-            and no money moves. The identity review and the payments are simulated, and every screen says so. The
-            next step is the backend: a verification provider, a payment and escrow provider, and the same kind of
-            payment services I build at HustleSasa.
+<p>
+            Nothing leaves the browser. There are no real accounts, no Ghana Card check, and no money moves. The
+            next step is a real backend: a verification provider, an escrow provider, and the kind of payment
+            services I build at HustleSasa.
           </p>
           <p>
             <NuxtLink :to="rentalBase" class="q-link">Open the demo</NuxtLink>
@@ -159,15 +141,15 @@ const meta = [
 const reasons = [
   {
     title: 'Rebuild, don\'t copy',
-    body: 'I started from a rental marketplace concept I liked: filters, results, and a map on one screen, and a detail page with a gallery and area context. I kept the jobs each screen does and rebuilt them for Accra in my own design language, with none of the original\'s branding or look.',
+    body: 'I kept the jobs each screen does in a marketplace concept I liked, and rebuilt them for Accra in my own design, with none of the original\'s look.',
   },
   {
     title: 'Run my factory on product work',
-    body: 'Most of what goes through my software factory is backend tickets. I wanted to see how the same harness handles a full product surface, where "done" means layout, maps, copy, contrast, and keyboard access, not just passing tests.',
+    body: 'My harness mostly handles backend tickets. I wanted to see it on a whole product, where done includes layout, maps, contrast and keyboard access.',
   },
   {
-    title: 'Prototype without paid APIs',
-    body: 'Maps run on Leaflet with free OpenStreetMap tiles. There\'s no Mapbox or Google key, no billing account, and no secret to leak.',
+    title: 'No paid APIs',
+    body: 'Maps run on Leaflet with free OpenStreetMap tiles. No API key, no billing account.',
   },
 ]
 

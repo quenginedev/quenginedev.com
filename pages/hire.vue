@@ -26,7 +26,7 @@ useHead({
   <div class="q-wrap page-hire">
     <header class="q-page-head">
       <h1 class="q-page-head__title">{{ hireMeta.h1 }}</h1>
-      <p class="q-page-head__lead">{{ hireMeta.description }}</p>
+      <p class="q-page-head__lead">{{ hireMeta.lead }}</p>
       <div class="q-page-head__actions">
         <a :href="`mailto:${contact.email}`" class="q-button">
           <Icon name="mdi:email-outline" size="18" />
@@ -39,21 +39,9 @@ useHead({
       </div>
     </header>
 
-    <section class="q-block" aria-labelledby="hire-how">
-      <div class="q-prose-cols">
-        <h2 id="hire-how" class="q-h2">How I work</h2>
-        <p>
-          Pick the engagement model that fits your timeline. You work with me directly on backend,
-          GTM, and AI engineering problems, with no agency layer in between. Email me or message me
-          on LinkedIn with your goals, and I'll come back with a scoped plan for your platform.
-        </p>
-      </div>
-    </section>
-
     <section class="q-block" aria-labelledby="hire-models">
       <div class="q-block__head">
-        <h2 id="hire-models" class="q-h2">Engagement models</h2>
-        <p class="q-lead">Three ways to work together, from async advice to a fixed-scope build.</p>
+        <h2 id="hire-models" class="q-h2">Ways to work together</h2>
       </div>
       <ul class="q-rows">
         <li v-for="row in hireOfferings" :key="row.name" class="q-row hire-model">

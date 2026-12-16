@@ -46,9 +46,8 @@
     <div class="q-line__footer">
       <div>
         <p class="q-line__caption">
-          A simulated run of the kind of work I ship. Every ticket carries acceptance criteria, an agent
-          builds it, a validation contract checks it, I review it, and only then does it reach production.
-          Anything that fails a check goes back to build with the failing checks attached.
+          A simulated run of how I ship. An agent builds each ticket, a contract of checks tests it, and I
+          review it. Anything that fails goes back to build.
         </p>
         <ol class="q-line__log" aria-hidden="true">
           <li v-for="entry in log" :key="entry.key" :class="`is-${entry.kind}`">{{ entry.text }}</li>

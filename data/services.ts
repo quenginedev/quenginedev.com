@@ -5,7 +5,6 @@ export interface ServiceOffering {
   description: string
   h1: string
   problem: string
-  agitate: string
   solution: string
   deliverables: string[]
   stack: string[]
@@ -18,14 +17,12 @@ export const services: ServiceOffering[] = [
     path: '/services/gtm-engineering',
     title: 'GTM Engineering Contractor | n8n, HubSpot & Clay Automation',
     description:
-      'I build n8n and HubSpot integrations, Clay lead enrichment pipelines, and outbound workflows that scale your pipeline without adding headcount.',
+      'I build Clay, n8n and HubSpot pipelines that enrich, route and follow up on leads without extra headcount.',
     h1: 'GTM pipelines that run while you sell',
     problem:
-      'Your sales team spends hours copying leads between tools, chasing stale CRM data, and running manual enrichment before anyone picks up the phone. Every hour on ops is an hour not closing.',
-    agitate:
-      'Missed follow-ups stack up. HubSpot records drift out of sync with Clay and your outbound stack. You hire another ops person, or you keep burning founder time on workflows that should run themselves.',
+      'Your sales team copies leads between tools and cleans CRM data by hand before anyone picks up the phone.',
     solution:
-      'I design and ship production GTM automation: n8n orchestration wired to HubSpot, Clay enrichment that feeds qualified leads into your CRM, and eval gates so bad data never hits outbound. You get a pipeline that enriches, routes, and triggers follow-up without daily babysitting.',
+      'I wire Clay enrichment into HubSpot through n8n, with checks that stop bad data before outbound. Leads get enriched, routed and followed up on their own.',
     deliverables: [
       'Clay-to-HubSpot enrichment pipeline with dedupe and field mapping',
       'n8n workflows for lead routing, Slack alerts, and CRM sync',
@@ -47,14 +44,12 @@ export const services: ServiceOffering[] = [
     path: '/services/backend-architecture',
     title: 'Fractional Backend Lead | Node.js Payments & AWS Microservices',
     description:
-      'I lead Node.js payment infrastructure and AWS microservices builds. Scale APIs, payment rails, and event-driven backends without a full-time hire.',
+      'I lead Node.js payment and AWS backend work for teams that need a senior backend lead without a full-time hire.',
     h1: 'A fractional lead for your backend',
     problem:
-      'Your product outgrew the MVP backend. Payment flows are brittle, services are tangled, and every release feels like a gamble. You need senior backend leadership, not another feature factory.',
-    agitate:
-      'Downtime costs revenue and trust. A single hotfix can break three downstream services. Hiring a full-time architect takes months; your roadmap cannot wait.',
+      'Your product outgrew its first backend. Payment flows are brittle, services are tangled, and every release feels risky.',
     solution:
-      'I architect Node.js payment infrastructure at scale: microservices on AWS, event-driven pipelines, and reliability patterns for high-traffic workloads. You get my architecture decisions, implementation leadership, and production-ready services without full-time overhead.',
+      'I take over the architecture decisions and build the critical services myself: Node.js on AWS, event-driven pipelines, and the reliability work that keeps payments up.',
     deliverables: [
       'Architecture review and target-state roadmap for your backend',
       'Node.js/TypeScript microservice design with clear service boundaries',
@@ -76,14 +71,12 @@ export const services: ServiceOffering[] = [
     path: '/services/ai-engineering-evals',
     title: 'LLM Evaluation Consultant | AI Agent Orchestration & Production QA',
     description:
-      'I build eval frameworks, AI agent orchestration pipelines, and Production LLM QA gates before models ship to users.',
+      'I build eval suites and release gates that catch bad LLM output before it reaches users.',
     h1: 'Catch bad AI output before users do',
     problem:
-      'Your team shipped an LLM feature on demo-quality prompts. Now hallucinations, drift, and edge-case failures show up in production, and you have no systematic way to catch them before release.',
-    agitate:
-      'Every bad model response erodes user trust. Manual spot-checking does not scale. Regressions slip through because evals live in spreadsheets, not in your CI pipeline.',
+      'Your LLM feature shipped on demo prompts. Now hallucinations and edge cases show up in production, and nothing catches them before release.',
     solution:
-      'I build Production LLM QA into your delivery flow: structured eval suites, AI agent orchestration with guardrails, and release gates that block regressions. You ship AI features with the same rigor you apply to backend services.',
+      'I put eval suites in your CI, run agents with guardrails, and gate releases on the results. AI features ship with the same rigor as the rest of your backend.',
     deliverables: [
       'Eval framework design: datasets, scoring rubrics, and regression baselines',
       'AI agent orchestration workflows with tool use and human handoff points',
